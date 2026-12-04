@@ -1,0 +1,6 @@
+impeller_diameter_mm,head_points,power_points,published_efficiency_labels,NPSH_points,Qmin_m3_h_est,head_plotted_Q_end_m3_h,peak_published_efficiency_pct,aligned_rows,NPSH_status
+169,677,800,8,366,1.055959,8.80991,36.0,31,published
+165,675,800,6,0,0.965872,7.909782,33.9,27,not separately published
+155,677,800,6,0,0.87875,7.055446,32.0,25,not separately published
+145,680,800,6,0,0.797609,6.350107,30.4,22,not separately published
+135,603,800,5,132,0.669799,5.599658,27.6,20,published

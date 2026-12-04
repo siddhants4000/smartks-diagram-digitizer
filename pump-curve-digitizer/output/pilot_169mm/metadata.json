@@ -1,0 +1,84 @@
+{
+  "manufacturer": "KSB",
+  "product_series": "Etanorm",
+  "pump_model": "040-025-160",
+  "frequency_Hz": 50,
+  "speed_rpm": 2900,
+  "impeller_diameter_mm": 169,
+  "impeller_form": "Form A 01 AN 1528",
+  "poles": null,
+  "fluid_temperature_degC": null,
+  "reference_density_kg_m3": 1000,
+  "max_kinematic_viscosity_mm2_s": 20,
+  "fluid": "reference liquid; exact fluid and temperature not specified",
+  "impeller_material_basis": "cast iron or bronze (booklet p.4)",
+  "document": "1311.45/12-EN",
+  "page": 22,
+  "figure": "K1311.452/14/2",
+  "source_url": "https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?application=PDF&checksum=3edebf6257b72d2c563ccbccfca688b48dc7957df1954231089ee377162b2a76&documentNumber=1311.45&documentPart=EN&documentType=YTO&documentVersion=12&extension=PDF&mimetype=application%2Fpdf&salesOrg=1000",
+  "access_date": "2026-12-04",
+  "path_index": 402,
+  "expected_segments": 676,
+  "source_sha256": "9e1846261271b35838b93b47a5a812008b06b1686e64522c644c3f20dda86e38",
+  "x_ticks": [
+    [
+      119.77610778808594,
+      0
+    ],
+    [
+      421.27703857421875,
+      8
+    ]
+  ],
+  "y_ticks": [
+    [
+      373.7143859863281,
+      10
+    ],
+    [
+      197.1412353515625,
+      40
+    ]
+  ],
+  "x_checks": [
+    [
+      195.1449,
+      2
+    ],
+    [
+      270.5137,
+      4
+    ],
+    [
+      345.9082,
+      6
+    ]
+  ],
+  "y_checks": [
+    [
+      314.8567,
+      20
+    ],
+    [
+      255.999,
+      30
+    ]
+  ],
+  "plot_bounds": [
+    119.7761,
+    185.3697,
+    477.8165,
+    373.7144
+  ],
+  "x_name": "Q_m3_h",
+  "y_name": "H_m",
+  "verification_status": "preliminary; operating limits and independent reading pending",
+  "pymupdf_version": "1.26.7",
+  "vertices": 677,
+  "max_grid_check_error_x_m3_h": 0.0003415758914919742,
+  "max_grid_check_error_y_m": 8.11621395158113e-06,
+  "half_stroke_width_x_m3_h": 0.02392140084107819,
+  "half_stroke_width_y_m": 0.1531728760863018,
+  "accuracy_note": "Half-stroke is a graphical resolution proxy only; independent curve reading pending.",
+  "operating_limits": "Raw plotted geometry includes low-flow points below Qmin. Do not use as valid operating envelope."
+}

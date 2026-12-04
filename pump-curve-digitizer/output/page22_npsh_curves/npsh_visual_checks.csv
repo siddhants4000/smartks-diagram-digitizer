@@ -1,0 +1,7 @@
+impeller_diameter_mm,Q_m3_h,visual_NPSHr_m_approx,extracted_NPSHr_m_interpolated,absolute_difference_m,tolerance_m,result,reference
+169,4,1.1,1.098323,0.001677,0.3,PASS,page 22; approximate AI-assisted visual reading; independent review pending
+169,7,1.7,1.696803,0.003197,0.3,PASS,page 22; approximate AI-assisted visual reading; independent review pending
+169,8,4.9,4.874194,0.025806,0.3,PASS,page 22; approximate AI-assisted visual reading; independent review pending
+169,8.5,10.3,10.302643,0.002643,0.3,PASS,page 22; approximate AI-assisted visual reading; independent review pending
+135,4,1.1,1.099579,0.000421,0.3,PASS,page 22; approximate AI-assisted visual reading; independent review pending
+135,5,1.2,1.203917,0.003917,0.3,PASS,page 22; approximate AI-assisted visual reading; independent review pending

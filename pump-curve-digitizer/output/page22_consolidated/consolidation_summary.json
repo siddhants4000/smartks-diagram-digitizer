@@ -1,0 +1,14 @@
+{
+  "source_id": "SRC-9e1846261271-p22",
+  "raw_counts": {
+    "head": 3312,
+    "pump_power": 4000,
+    "published_efficiency": 31,
+    "NPSH3": 498
+  },
+  "raw_count": 7841,
+  "aligned_count": 125,
+  "checks_count": 46,
+  "checks_passed": 46,
+  "status": "preliminary; independent human review pending"
+}

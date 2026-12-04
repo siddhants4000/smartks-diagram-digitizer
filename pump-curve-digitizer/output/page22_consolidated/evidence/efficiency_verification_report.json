@@ -1,0 +1,150 @@
+{
+  "source": {
+    "manufacturer": "KSB",
+    "product_series": "Etanorm",
+    "pump_model": "040-025-160",
+    "frequency_Hz": 50,
+    "speed_rpm": 2900,
+    "impeller_diameter_mm": 169,
+    "impeller_form": "Form A 01 AN 1528",
+    "poles": null,
+    "fluid_temperature_degC": null,
+    "reference_density_kg_m3": 1000,
+    "max_kinematic_viscosity_mm2_s": 20,
+    "fluid": "reference liquid; exact fluid and temperature not specified",
+    "impeller_material_basis": "cast iron or bronze (booklet p.4)",
+    "document": "1311.45/12-EN",
+    "page": 22,
+    "figure": "K1311.452/14/2",
+    "source_url": "https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?application=PDF&checksum=3edebf6257b72d2c563ccbccfca688b48dc7957df1954231089ee377162b2a76&documentNumber=1311.45&documentPart=EN&documentType=YTO&documentVersion=12&extension=PDF&mimetype=application%2Fpdf&salesOrg=1000",
+    "access_date": "2026-12-04",
+    "path_index": 402,
+    "expected_segments": 676,
+    "source_sha256": "9e1846261271b35838b93b47a5a812008b06b1686e64522c644c3f20dda86e38",
+    "x_ticks": [
+      [
+        119.77610778808594,
+        0
+      ],
+      [
+        421.27703857421875,
+        8
+      ]
+    ],
+    "y_ticks": [
+      [
+        373.7143859863281,
+        10
+      ],
+      [
+        197.1412353515625,
+        40
+      ]
+    ],
+    "x_checks": [
+      [
+        195.1449,
+        2
+      ],
+      [
+        270.5137,
+        4
+      ],
+      [
+        345.9082,
+        6
+      ]
+    ],
+    "y_checks": [
+      [
+        314.8567,
+        20
+      ],
+      [
+        255.999,
+        30
+      ]
+    ],
+    "plot_bounds": [
+      119.7761,
+      185.3697,
+      477.8165,
+      373.7144
+    ],
+    "x_name": "Q_m3_h",
+    "y_name": "H_m",
+    "verification_status": "preliminary; operating limits and independent reading pending"
+  },
+  "pymupdf_version": "1.26.7",
+  "label_registry": {
+    "169": [
+      428,
+      [
+        "36.0",
+        "35",
+        "35",
+        "30",
+        "30",
+        "25",
+        "20",
+        "15"
+      ]
+    ],
+    "165": [
+      436,
+      [
+        "33.9",
+        "30",
+        "30",
+        "25",
+        "20",
+        "15"
+      ]
+    ],
+    "155": [
+      442,
+      [
+        "32.0",
+        "30",
+        "30",
+        "25",
+        "20",
+        "15"
+      ]
+    ],
+    "145": [
+      448,
+      [
+        "30.4",
+        "30",
+        "30",
+        "25",
+        "20",
+        "15"
+      ]
+    ],
+    "135": [
+      454,
+      [
+        "27.6",
+        "25",
+        "25",
+        "20",
+        "15"
+      ]
+    ]
+  },
+  "label_count": 31,
+  "passed": 31,
+  "max_abs_difference_percentage_points": 0.051137,
+  "tolerance_percentage_points": 0.3,
+  "head_csv_sha256": "c2235bd8cc56d3c60824764ef39eaac54d0053ae13f164ef3e027b0dc3d8b52c",
+  "power_csv_sha256": "67f8110fc1589aafd1608364b2f47d75e6edb20c99f4f591bae03c96de25138f",
+  "notes": [
+    "Printed efficiency labels are discrete source points; continuous lines are calculated only.",
+    "Agreement checks internal consistency and shaft-power interpretation, not independent test data or total reading accuracy.",
+    "Tolerance selected for this pilot; not a KSB acceptance tolerance.",
+    "Tick positions and label associations are manually configured. Independent human review pending.",
+    "No cast-steel corrections applied. Raw head and power CSVs unchanged."
+  ]
+}

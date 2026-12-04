@@ -1,0 +1,31 @@
+field,value
+source_id,SRC-9e1846261271-p22
+manufacturer,KSB
+product_series,Etanorm
+pump_model,040-025-160
+frequency_Hz,50
+speed_rpm,2900
+impeller_form,Form A 01 AN 1528
+poles,Not specified
+fluid,reference liquid; exact fluid and temperature not specified
+fluid_temperature_degC,Not specified
+reference_density_kg_m3,1000
+max_kinematic_viscosity_mm2_s,20
+impeller_material_basis,cast iron or bronze (booklet p.4)
+document,1311.45/12-EN
+page,22
+figure,K1311.452/14/2
+source_url,https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?application=PDF&checksum=3edebf6257b72d2c563ccbccfca688b48dc7957df1954231089ee377162b2a76&documentNumber=1311.45&documentPart=EN&documentType=YTO&documentVersion=12&extension=PDF&mimetype=application%2Fpdf&salesOrg=1000
+access_date,2026-12-04
+source_sha256,9e1846261271b35838b93b47a5a812008b06b1686e64522c644c3f20dda86e38
+flow_grid_step_m3_h,0.25
+Qmin_buffer_m3_h,0.05
+gravity_m_s2,9.80665
+source_units,Printed metric axes only; no US-unit conversion
+power_basis,Published pump power interpreted as shaft input; not electrical input
+NPSH_basis,NPSH3 (3% head drop); not available suction head
+interpolation,Within matching diameter and published domain only; no extrapolation
+accuracy,Half-stroke width is a graphical resolution proxy; total extraction uncertainty not established
+review_status,Preliminary; human review and full operating envelope pending
+scope,Page-specific manually identified chart; automatic recognition not implemented
+original_inputs,Original CSVs unchanged; copies of calibration reports and overlays in evidence subfolder

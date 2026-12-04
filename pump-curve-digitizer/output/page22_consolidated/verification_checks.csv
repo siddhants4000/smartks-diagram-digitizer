@@ -1,0 +1,47 @@
+source_id,impeller_diameter_mm,quantity,Q_m3_h,reference_value,extracted_or_calculated_value,absolute_difference,tolerance,unit,previous_result,reference_method,independent_review
+SRC-9e1846261271-p22,169,head,2.0,39.8,39.8214,0.0214,0.3,m,PASS,AI-assisted approximate chart reading; 169 mm only,pending
+SRC-9e1846261271-p22,169,head,4.0,38.8,38.7902,0.0098,0.3,m,PASS,AI-assisted approximate chart reading; 169 mm only,pending
+SRC-9e1846261271-p22,169,head,6.0,36.5,36.5189,0.0189,0.3,m,PASS,AI-assisted approximate chart reading; 169 mm only,pending
+SRC-9e1846261271-p22,169,head,8.0,30.3,30.3014,0.0014,0.3,m,PASS,AI-assisted approximate chart reading; 169 mm only,pending
+SRC-9e1846261271-p22,169,pump_power,4.0,1.51,1.51439,0.00439,0.04,kW,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,165,pump_power,4.0,1.32,1.314689,0.005311,0.04,kW,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,155,pump_power,4.0,1.13,1.11121,0.01879,0.04,kW,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,145,pump_power,4.0,0.93,0.930231,0.000231,0.04,kW,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,135,pump_power,4.0,0.73,0.724425,0.005575,0.04,kW,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,169,efficiency,7.070141,36.0,36.008806,0.008806,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,169,efficiency,6.049722,35.0,34.995398,0.004602,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,169,efficiency,7.830841,35.0,34.999777,0.000223,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,169,efficiency,4.498248,30.0,30.041806,0.041806,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,169,efficiency,8.767193,30.0,30.001791,0.001791,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,169,efficiency,3.400598,25.0,24.965904,0.034096,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,169,efficiency,2.525758,20.0,19.948863,0.051137,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,169,efficiency,1.782828,15.0,14.988967,0.011033,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,165,efficiency,6.230158,33.9,33.877494,0.022506,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,165,efficiency,4.489363,30.0,30.012446,0.012446,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,165,efficiency,7.799402,30.0,30.004694,0.004694,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,165,efficiency,3.336352,25.0,25.016607,0.016607,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,165,efficiency,2.432806,20.0,19.958817,0.041183,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,165,efficiency,1.695344,15.0,14.99676,0.00324,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,155,efficiency,5.467407,32.0,32.010194,0.010194,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,155,efficiency,4.377958,30.0,29.984218,0.015782,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,155,efficiency,6.576676,30.0,29.994757,0.005243,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,155,efficiency,3.185989,25.0,25.035557,0.035557,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,155,efficiency,2.284494,20.0,19.983888,0.016112,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,155,efficiency,1.568219,15.0,15.01547,0.01547,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,145,efficiency,4.800342,30.4,30.353666,0.046334,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,145,efficiency,4.395045,30.0,30.00755,0.00755,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,145,efficiency,5.215207,30.0,30.00082,0.00082,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,145,efficiency,3.03836,25.0,25.02784,0.02784,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,145,efficiency,2.143016,20.0,19.984543,0.015457,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,145,efficiency,1.447928,15.0,15.042174,0.042174,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,135,efficiency,4.27407,27.6,27.567287,0.032713,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,135,efficiency,3.194191,25.0,24.995023,0.004977,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,135,efficiency,5.459205,25.0,25.004085,0.004085,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,135,efficiency,2.270825,20.0,19.991926,0.008074,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,135,efficiency,1.564801,15.0,14.980036,0.019964,0.3,percentage points,PASS,printed efficiency label vs calculated from matched Q/H/P,pending
+SRC-9e1846261271-p22,169,NPSH3,4.0,1.1,1.098323,0.001677,0.3,m,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,169,NPSH3,7.0,1.7,1.696803,0.003197,0.3,m,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,169,NPSH3,8.0,4.9,4.874194,0.025806,0.3,m,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,169,NPSH3,8.5,10.3,10.302643,0.002643,0.3,m,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,135,NPSH3,4.0,1.1,1.099579,0.000421,0.3,m,PASS,AI-assisted approximate chart reading,pending
+SRC-9e1846261271-p22,135,NPSH3,5.0,1.2,1.203917,0.003917,0.3,m,PASS,AI-assisted approximate chart reading,pending

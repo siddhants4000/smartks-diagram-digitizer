@@ -1,0 +1,53 @@
+{
+  "source_document": "1311.45/12-EN",
+  "source_sha256": "9e1846261271b35838b93b47a5a812008b06b1686e64522c644c3f20dda86e38",
+  "page": 22,
+  "pump_model": "040-025-160",
+  "speed_rpm": 2900,
+  "impeller_diameter_mm": 169,
+  "date": "2026-12-04",
+  "point_count": 677,
+  "Qmin_est_m3_h": 1.0559587917809279,
+  "Qmin_path_index": 426,
+  "provisional_boundary_buffer_m3_h": 0.05,
+  "classification_counts": {
+    "below_qmin": 15,
+    "qmin_boundary_review": 3,
+    "above_qmin": 659
+  },
+  "visual_reference_method": "Approximate AI-assisted reading of original unmarked chart at four labelled Q ticks; not independent human review",
+  "visual_check_tolerance_m": 0.3,
+  "max_visual_difference_m": 0.0214,
+  "checks": [
+    {
+      "Q_m3_h": 2,
+      "visual_H_m": 39.8,
+      "CSV_H_m": 39.8214,
+      "absolute_difference_m": 0.0214,
+      "result": "PASS"
+    },
+    {
+      "Q_m3_h": 4,
+      "visual_H_m": 38.8,
+      "CSV_H_m": 38.7902,
+      "absolute_difference_m": 0.0098,
+      "result": "PASS"
+    },
+    {
+      "Q_m3_h": 6,
+      "visual_H_m": 36.5,
+      "CSV_H_m": 36.5189,
+      "absolute_difference_m": 0.0189,
+      "result": "PASS"
+    },
+    {
+      "Q_m3_h": 8,
+      "visual_H_m": 30.3,
+      "CSV_H_m": 30.3014,
+      "absolute_difference_m": 0.0014,
+      "result": "PASS"
+    }
+  ],
+  "status": "All preliminary visual comparisons passed",
+  "remaining_checks": "Human review of reconstructed overlay and chart readings; overall uncertainty assessment; matched power and efficiency consistency; full operating envelope."
+}

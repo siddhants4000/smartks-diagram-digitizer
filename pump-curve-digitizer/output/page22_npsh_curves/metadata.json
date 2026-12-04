@@ -1,0 +1,207 @@
+{
+  "source": {
+    "manufacturer": "KSB",
+    "product_series": "Etanorm",
+    "pump_model": "040-025-160",
+    "frequency_Hz": 50,
+    "speed_rpm": 2900,
+    "impeller_diameter_mm": 169,
+    "impeller_form": "Form A 01 AN 1528",
+    "poles": null,
+    "fluid_temperature_degC": null,
+    "reference_density_kg_m3": 1000,
+    "max_kinematic_viscosity_mm2_s": 20,
+    "fluid": "reference liquid; exact fluid and temperature not specified",
+    "impeller_material_basis": "cast iron or bronze (booklet p.4)",
+    "document": "1311.45/12-EN",
+    "page": 22,
+    "figure": "K1311.452/14/2",
+    "source_url": "https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?application=PDF&checksum=3edebf6257b72d2c563ccbccfca688b48dc7957df1954231089ee377162b2a76&documentNumber=1311.45&documentPart=EN&documentType=YTO&documentVersion=12&extension=PDF&mimetype=application%2Fpdf&salesOrg=1000",
+    "access_date": "2026-12-04",
+    "path_index": 402,
+    "expected_segments": 676,
+    "source_sha256": "9e1846261271b35838b93b47a5a812008b06b1686e64522c644c3f20dda86e38",
+    "x_ticks": [
+      [
+        119.77610778808594,
+        0
+      ],
+      [
+        421.27703857421875,
+        8
+      ]
+    ],
+    "y_ticks": [
+      [
+        373.7143859863281,
+        10
+      ],
+      [
+        197.1412353515625,
+        40
+      ]
+    ],
+    "x_checks": [
+      [
+        195.1449,
+        2
+      ],
+      [
+        270.5137,
+        4
+      ],
+      [
+        345.9082,
+        6
+      ]
+    ],
+    "y_checks": [
+      [
+        314.8567,
+        20
+      ],
+      [
+        255.999,
+        30
+      ]
+    ],
+    "plot_bounds": [
+      119.7761,
+      185.3697,
+      477.8165,
+      373.7144
+    ],
+    "x_name": "Q_m3_h",
+    "y_name": "H_m",
+    "verification_status": "preliminary; operating limits and independent reading pending"
+  },
+  "pymupdf_version": "1.26.7",
+  "npsh_paths": [
+    [
+      169,
+      404,
+      365
+    ],
+    [
+      135,
+      422,
+      131
+    ]
+  ],
+  "npsh_axis_ticks": [
+    [
+      510.2333984375,
+      0
+    ],
+    [
+      407.2001953125,
+      18
+    ]
+  ],
+  "npsh_axis_checks": [
+    [
+      452.9984436035156,
+      10
+    ]
+  ],
+  "npsh_bounds": [
+    119.7761,
+    407.2002,
+    477.8165,
+    510.2334
+  ],
+  "max_grid_error_Q_m3_h": 0.0003415758914919742,
+  "max_grid_error_NPSH_m": 0.0009981659810822663,
+  "point_count": 498,
+  "visual_checks": [
+    {
+      "impeller_diameter_mm": 169,
+      "Q_m3_h": 4,
+      "visual_NPSHr_m_approx": 1.1,
+      "extracted_NPSHr_m_interpolated": 1.098323,
+      "absolute_difference_m": 0.001677,
+      "tolerance_m": 0.3,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted visual reading; independent review pending"
+    },
+    {
+      "impeller_diameter_mm": 169,
+      "Q_m3_h": 7,
+      "visual_NPSHr_m_approx": 1.7,
+      "extracted_NPSHr_m_interpolated": 1.696803,
+      "absolute_difference_m": 0.003197,
+      "tolerance_m": 0.3,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted visual reading; independent review pending"
+    },
+    {
+      "impeller_diameter_mm": 169,
+      "Q_m3_h": 8,
+      "visual_NPSHr_m_approx": 4.9,
+      "extracted_NPSHr_m_interpolated": 4.874194,
+      "absolute_difference_m": 0.025806,
+      "tolerance_m": 0.3,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted visual reading; independent review pending"
+    },
+    {
+      "impeller_diameter_mm": 169,
+      "Q_m3_h": 8.5,
+      "visual_NPSHr_m_approx": 10.3,
+      "extracted_NPSHr_m_interpolated": 10.302643,
+      "absolute_difference_m": 0.002643,
+      "tolerance_m": 0.3,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted visual reading; independent review pending"
+    },
+    {
+      "impeller_diameter_mm": 135,
+      "Q_m3_h": 4,
+      "visual_NPSHr_m_approx": 1.1,
+      "extracted_NPSHr_m_interpolated": 1.099579,
+      "absolute_difference_m": 0.000421,
+      "tolerance_m": 0.3,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted visual reading; independent review pending"
+    },
+    {
+      "impeller_diameter_mm": 135,
+      "Q_m3_h": 5,
+      "visual_NPSHr_m_approx": 1.2,
+      "extracted_NPSHr_m_interpolated": 1.203917,
+      "absolute_difference_m": 0.003917,
+      "tolerance_m": 0.3,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted visual reading; independent review pending"
+    }
+  ],
+  "coverage": [
+    {
+      "impeller_diameter_mm": 169,
+      "NPSH_status": "published curve extracted"
+    },
+    {
+      "impeller_diameter_mm": 165,
+      "NPSH_status": "no separately labelled NPSH curve on page 22; not inferred"
+    },
+    {
+      "impeller_diameter_mm": 155,
+      "NPSH_status": "no separately labelled NPSH curve on page 22; not inferred"
+    },
+    {
+      "impeller_diameter_mm": 145,
+      "NPSH_status": "no separately labelled NPSH curve on page 22; not inferred"
+    },
+    {
+      "impeller_diameter_mm": 135,
+      "NPSH_status": "published curve extracted"
+    }
+  ],
+  "notes": [
+    "Two explicitly labelled curves only. No intermediate-diameter interpolation or extrapolation.",
+    "NPSHr published on chart; NPSH3 criterion from booklet p.4. Not NPSHa or a safe suction margin.",
+    "Preserve the plotted flow domain; NPSH is not supplied at zero flow. Head-curve Qmin and other operating limits are separate.",
+    "Half-stroke widths are graphical resolution proxies, not total uncertainty. Visual tolerance provisional; independent human review pending.",
+    "Manual page/path configuration; generic automatic recognition not implemented."
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "source": {
+    "manufacturer": "KSB",
+    "product_series": "Etanorm",
+    "pump_model": "040-025-160",
+    "frequency_Hz": 50,
+    "speed_rpm": 2900,
+    "impeller_diameter_mm": 169,
+    "impeller_form": "Form A 01 AN 1528",
+    "poles": null,
+    "fluid_temperature_degC": null,
+    "reference_density_kg_m3": 1000,
+    "max_kinematic_viscosity_mm2_s": 20,
+    "fluid": "reference liquid; exact fluid and temperature not specified",
+    "impeller_material_basis": "cast iron or bronze (booklet p.4)",
+    "document": "1311.45/12-EN",
+    "page": 22,
+    "figure": "K1311.452/14/2",
+    "source_url": "https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?application=PDF&checksum=3edebf6257b72d2c563ccbccfca688b48dc7957df1954231089ee377162b2a76&documentNumber=1311.45&documentPart=EN&documentType=YTO&documentVersion=12&extension=PDF&mimetype=application%2Fpdf&salesOrg=1000",
+    "access_date": "2026-12-04",
+    "path_index": 402,
+    "expected_segments": 676,
+    "source_sha256": "9e1846261271b35838b93b47a5a812008b06b1686e64522c644c3f20dda86e38",
+    "x_ticks": [
+      [
+        119.77610778808594,
+        0
+      ],
+      [
+        421.27703857421875,
+        8
+      ]
+    ],
+    "y_ticks": [
+      [
+        373.7143859863281,
+        10
+      ],
+      [
+        197.1412353515625,
+        40
+      ]
+    ],
+    "x_checks": [
+      [
+        195.1449,
+        2
+      ],
+      [
+        270.5137,
+        4
+      ],
+      [
+        345.9082,
+        6
+      ]
+    ],
+    "y_checks": [
+      [
+        314.8567,
+        20
+      ],
+      [
+        255.999,
+        30
+      ]
+    ],
+    "plot_bounds": [
+      119.7761,
+      185.3697,
+      477.8165,
+      373.7144
+    ],
+    "x_name": "Q_m3_h",
+    "y_name": "H_m",
+    "verification_status": "preliminary; operating limits and independent reading pending"
+  },
+  "power_paths": [
+    [
+      169,
+      406,
+      799
+    ],
+    [
+      165,
+      410,
+      799
+    ],
+    [
+      155,
+      414,
+      799
+    ],
+    [
+      145,
+      418,
+      799
+    ],
+    [
+      135,
+      424,
+      799
+    ]
+  ],
+  "power_axis_ticks": [
+    [
+      682.9943237304688,
+      0.5
+    ],
+    [
+      541.9161376953125,
+      2.0
+    ]
+  ],
+  "power_axis_checks": [
+    [
+      701.7979125976562,
+      0.3
+    ],
+    [
+      635.9596557617188,
+      1.0
+    ],
+    [
+      588.9507446289062,
+      1.5
+    ],
+    [
+      523.112548828125,
+      2.2
+    ]
+  ],
+  "power_bounds": [
+    119.7761,
+    523.1125,
+    477.8165,
+    701.7979
+  ],
+  "pymupdf_version": "1.26.7",
+  "max_grid_error_Q_m3_h": 0.0003415758914919742,
+  "max_grid_error_P_kW": 9.150199552232507e-05,
+  "power_point_count": 4000,
+  "matched_diagnostic_count": 4000,
+  "summaries": [
+    {
+      "impeller_diameter_mm": 169,
+      "path_index": 406,
+      "point_count": 800,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 8.80991,
+      "P_start_kW": 1.097864,
+      "P_end_kW": 1.999726,
+      "Qmin_m3_h_est": 1.055959,
+      "max_calculated_eta_pct_above_qmin": 36.0171,
+      "visual_check": "PASS"
+    },
+    {
+      "impeller_diameter_mm": 165,
+      "path_index": 410,
+      "point_count": 800,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 7.909782,
+      "P_start_kW": 0.915738,
+      "P_end_kW": 1.694906,
+      "Qmin_m3_h_est": 0.965872,
+      "max_calculated_eta_pct_above_qmin": 33.8787,
+      "visual_check": "PASS"
+    },
+    {
+      "impeller_diameter_mm": 155,
+      "path_index": 414,
+      "point_count": 800,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 7.055446,
+      "P_start_kW": 0.741282,
+      "P_end_kW": 1.38406,
+      "Qmin_m3_h_est": 0.87875,
+      "max_calculated_eta_pct_above_qmin": 32.0139,
+      "visual_check": "PASS"
+    },
+    {
+      "impeller_diameter_mm": 145,
+      "path_index": 418,
+      "point_count": 800,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 6.350107,
+      "P_start_kW": 0.591473,
+      "P_end_kW": 1.119774,
+      "Qmin_m3_h_est": 0.797609,
+      "max_calculated_eta_pct_above_qmin": 30.3553,
+      "visual_check": "PASS"
+    },
+    {
+      "impeller_diameter_mm": 135,
+      "path_index": 424,
+      "point_count": 800,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 5.599658,
+      "P_start_kW": 0.483293,
+      "P_end_kW": 0.831386,
+      "Qmin_m3_h_est": 0.669799,
+      "max_calculated_eta_pct_above_qmin": 27.5733,
+      "visual_check": "PASS"
+    }
+  ],
+  "visual_checks": [
+    {
+      "impeller_diameter_mm": 169,
+      "Q_m3_h": 4,
+      "visual_P_kW_approx": 1.51,
+      "extracted_P_kW_interpolated": 1.51439,
+      "absolute_difference_kW": 0.00439,
+      "tolerance_kW": 0.04,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted chart reading; independent review pending"
+    },
+    {
+      "impeller_diameter_mm": 165,
+      "Q_m3_h": 4,
+      "visual_P_kW_approx": 1.32,
+      "extracted_P_kW_interpolated": 1.314689,
+      "absolute_difference_kW": 0.005311,
+      "tolerance_kW": 0.04,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted chart reading; independent review pending"
+    },
+    {
+      "impeller_diameter_mm": 155,
+      "Q_m3_h": 4,
+      "visual_P_kW_approx": 1.13,
+      "extracted_P_kW_interpolated": 1.11121,
+      "absolute_difference_kW": 0.01879,
+      "tolerance_kW": 0.04,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted chart reading; independent review pending"
+    },
+    {
+      "impeller_diameter_mm": 145,
+      "Q_m3_h": 4,
+      "visual_P_kW_approx": 0.93,
+      "extracted_P_kW_interpolated": 0.930231,
+      "absolute_difference_kW": 0.000231,
+      "tolerance_kW": 0.04,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted chart reading; independent review pending"
+    },
+    {
+      "impeller_diameter_mm": 135,
+      "Q_m3_h": 4,
+      "visual_P_kW_approx": 0.73,
+      "extracted_P_kW_interpolated": 0.724425,
+      "absolute_difference_kW": 0.005575,
+      "tolerance_kW": 0.04,
+      "result": "PASS",
+      "reference": "page 22; approximate AI-assisted chart reading; independent review pending"
+    }
+  ],
+  "power_basis": "published pump power; interpreted as shaft input, not motor electrical input",
+  "cast_steel_correction_factor_P": 1.031,
+  "cast_steel_correction_factor_eta": 0.97,
+  "correction_applied": false,
+  "notes": [
+    "Printed SI axes used; US scales omitted. Published curves use cast iron or bronze impellers; steel correction factors shown on p.22 are recorded but not applied.",
+    "Pump input power treated as shaft power for diagnostic efficiency only; not motor electrical power. Confirm this interpretation before use.",
+    "Hydraulic power = rho*g*Q*H, with Q converted to m3/s and power to kW. Efficiency is calculated, not separately digitised.",
+    "Head is linearly interpolated within its plotted range at each power vertex. Qmin flag is not complete operating-envelope verification.",
+    "Visual comparison tolerance is provisional. Half-stroke estimates do not establish total accuracy. Independent human review pending.",
+    "Manual chart registry; no automatic curve identification."
+  ]
+}

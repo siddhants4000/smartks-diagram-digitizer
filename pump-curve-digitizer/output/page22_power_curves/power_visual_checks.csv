@@ -1,0 +1,6 @@
+impeller_diameter_mm,Q_m3_h,visual_P_kW_approx,extracted_P_kW_interpolated,absolute_difference_kW,tolerance_kW,result,reference
+169,4,1.51,1.51439,0.00439,0.04,PASS,page 22; approximate AI-assisted chart reading; independent review pending
+165,4,1.32,1.314689,0.005311,0.04,PASS,page 22; approximate AI-assisted chart reading; independent review pending
+155,4,1.13,1.11121,0.01879,0.04,PASS,page 22; approximate AI-assisted chart reading; independent review pending
+145,4,0.93,0.930231,0.000231,0.04,PASS,page 22; approximate AI-assisted chart reading; independent review pending
+135,4,0.73,0.724425,0.005575,0.04,PASS,page 22; approximate AI-assisted chart reading; independent review pending

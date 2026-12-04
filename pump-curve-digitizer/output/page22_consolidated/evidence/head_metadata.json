@@ -1,0 +1,185 @@
+{
+  "pilot_configuration": {
+    "manufacturer": "KSB",
+    "product_series": "Etanorm",
+    "pump_model": "040-025-160",
+    "frequency_Hz": 50,
+    "speed_rpm": 2900,
+    "impeller_diameter_mm": 169,
+    "impeller_form": "Form A 01 AN 1528",
+    "poles": null,
+    "fluid_temperature_degC": null,
+    "reference_density_kg_m3": 1000,
+    "max_kinematic_viscosity_mm2_s": 20,
+    "fluid": "reference liquid; exact fluid and temperature not specified",
+    "impeller_material_basis": "cast iron or bronze (booklet p.4)",
+    "document": "1311.45/12-EN",
+    "page": 22,
+    "figure": "K1311.452/14/2",
+    "source_url": "https://live-commerce-proxy-e2e-sales.ksb.com/rest/v2/ksb/users/anonymous/odata/disfile?application=PDF&checksum=3edebf6257b72d2c563ccbccfca688b48dc7957df1954231089ee377162b2a76&documentNumber=1311.45&documentPart=EN&documentType=YTO&documentVersion=12&extension=PDF&mimetype=application%2Fpdf&salesOrg=1000",
+    "access_date": "2026-12-04",
+    "path_index": 402,
+    "expected_segments": 676,
+    "source_sha256": "9e1846261271b35838b93b47a5a812008b06b1686e64522c644c3f20dda86e38",
+    "x_ticks": [
+      [
+        119.77610778808594,
+        0
+      ],
+      [
+        421.27703857421875,
+        8
+      ]
+    ],
+    "y_ticks": [
+      [
+        373.7143859863281,
+        10
+      ],
+      [
+        197.1412353515625,
+        40
+      ]
+    ],
+    "x_checks": [
+      [
+        195.1449,
+        2
+      ],
+      [
+        270.5137,
+        4
+      ],
+      [
+        345.9082,
+        6
+      ]
+    ],
+    "y_checks": [
+      [
+        314.8567,
+        20
+      ],
+      [
+        255.999,
+        30
+      ]
+    ],
+    "plot_bounds": [
+      119.7761,
+      185.3697,
+      477.8165,
+      373.7144
+    ],
+    "x_name": "Q_m3_h",
+    "y_name": "H_m",
+    "verification_status": "preliminary; operating limits and independent reading pending"
+  },
+  "curve_registry": [
+    [
+      169,
+      402,
+      676
+    ],
+    [
+      165,
+      408,
+      674
+    ],
+    [
+      155,
+      412,
+      676
+    ],
+    [
+      145,
+      416,
+      679
+    ],
+    [
+      135,
+      420,
+      602
+    ]
+  ],
+  "qmin_path_index": 426,
+  "qmin_boundary_buffer_m3_h": 0.05,
+  "pymupdf_version": "1.26.7",
+  "max_grid_error_Q_m3_h": 0.0003415758914919742,
+  "max_grid_error_H_m": 8.11621395158113e-06,
+  "curve_summaries": [
+    {
+      "impeller_diameter_mm": 169,
+      "path_index": 402,
+      "point_count": 677,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 8.80991,
+      "H_start_m": 40.065642,
+      "H_end_m": 24.739603,
+      "Qmin_m3_h_est": 1.055959,
+      "below_qmin": 15,
+      "qmin_boundary_review": 3,
+      "above_qmin": 659
+    },
+    {
+      "impeller_diameter_mm": 165,
+      "path_index": 408,
+      "point_count": 675,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 7.909782,
+      "H_start_m": 35.487962,
+      "H_end_m": 23.168488,
+      "Qmin_m3_h_est": 0.965872,
+      "below_qmin": 18,
+      "qmin_boundary_review": 2,
+      "above_qmin": 655
+    },
+    {
+      "impeller_diameter_mm": 155,
+      "path_index": 412,
+      "point_count": 677,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 7.055446,
+      "H_start_m": 31.15098,
+      "H_end_m": 20.214442,
+      "Qmin_m3_h_est": 0.87875,
+      "below_qmin": 16,
+      "qmin_boundary_review": 3,
+      "above_qmin": 658
+    },
+    {
+      "impeller_diameter_mm": 145,
+      "path_index": 416,
+      "point_count": 680,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 6.350107,
+      "H_start_m": 27.107218,
+      "H_end_m": 17.129102,
+      "Qmin_m3_h_est": 0.797609,
+      "below_qmin": 15,
+      "qmin_boundary_review": 3,
+      "above_qmin": 662
+    },
+    {
+      "impeller_diameter_mm": 135,
+      "path_index": 420,
+      "point_count": 603,
+      "plotted_Q_start_m3_h": 0.0,
+      "plotted_Q_end_m3_h": 5.599658,
+      "H_start_m": 20.757112,
+      "H_end_m": 13.256014,
+      "Qmin_m3_h_est": 0.669799,
+      "below_qmin": 8,
+      "qmin_boundary_review": 2,
+      "above_qmin": 593
+    }
+  ],
+  "point_count": 3312,
+  "notes": [
+    "Same linear SI calibration for five head curves on this page.",
+    "Qmin uses outer endpoints and interior line/curve intersections; not a full operating-envelope validation.",
+    "Plotted curve ends are not assumed to equal allowable maximum flow.",
+    "Half-stroke estimates are graphical resolution proxies, not validated accuracy.",
+    "Manual path registry; no automatic identification or independent verification of the additional curves."
+  ]
+}
