@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+input/*
+!input/.gitkeep
+
+# Local generated data and manufacturer evidence (review permissions before sharing).
+output/*
+!output/.gitkeep
