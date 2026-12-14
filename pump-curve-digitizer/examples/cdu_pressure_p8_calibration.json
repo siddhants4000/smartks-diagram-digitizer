@@ -1,0 +1,23 @@
+{
+  "source_filename": "3343230_Technical_Data_sheet_EN.pdf",
+  "source_sha256": "ab86ef8b4269d62ea23cf506e4eeb652be59a408cd952e32e20218666f475b3b",
+  "pdf_page": 8,
+  "image_id": 3,
+  "width_px": 1084,
+  "height_px": 731,
+  "bounds_px": [132,100,1025,576],
+  "x": {
+    "source_label": "FWS flow rate (lpm)",
+    "unit": "lpm",
+    "scale": "linear",
+    "fit_ticks": [[132,0],[310.5,50],[667.5,150],[846.5,200],[1025,250]],
+    "check_ticks": [[489,100]]
+  },
+  "y": {
+    "source_label": "Delta P (bar)",
+    "unit": "bar",
+    "scale": "linear",
+    "fit_ticks": [[576,0],[496,0.5],[417,1],[258.5,2],[179,2.5],[100,3]],
+    "check_ticks": [[338,1.5]]
+  }
+}

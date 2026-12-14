@@ -1,0 +1,19 @@
+{
+  "source_sha256": "ab86ef8b4269d62ea23cf506e4eeb652be59a408cd952e32e20218666f475b3b",
+  "pdf_page": 8,
+  "image_id": 4,
+  "width_px": 945,
+  "height_px": 661,
+  "bounds_px": [91,101,730,540],
+  "x": {"source_label":"FWS flow rate [lpm]","unit":"lpm","label_positions":[[91,0],[197,75],[304,125],[410,175],[517,225],[623,250],[730,275]]},
+  "y": {"source_label":"Cooling Capacity [kW]","unit":"kW","scale":"linear","fit_ticks":[[101,180],[150,160],[198.5,140],[247,120],[345,80],[394,60],[442,40],[491,20],[540,0]],"check_ticks":[[296,100]]},
+  "units": {"x":{"source_unit":"lpm","output_unit":"m3/s","factor":0.000016666666666666667},"y":{"source_unit":"kW","output_unit":"W","factor":1000}},
+  "curves": [
+    {"label":"TCS: 75 lpm","rgb":[229,0,67],"tolerance":12,"expected_x_values":[75,125,175],"parameters":{"tcs_flow_lpm":75,"tcs_flow_m3_s":0.00125}},
+    {"label":"TCS: 125 lpm","rgb":[194,6,57],"tolerance":12,"expected_x_values":[75,125,175,225,250],"parameters":{"tcs_flow_lpm":125,"tcs_flow_m3_s":0.0020833333333333333}},
+    {"label":"TCS: 175 lpm","rgb":[11,128,186],"tolerance":12,"expected_x_values":[75,125,175,225,250],"parameters":{"tcs_flow_lpm":175,"tcs_flow_m3_s":0.0029166666666666664}},
+    {"label":"TCS: 225 lpm","rgb":[177,178,179],"tolerance":12,"expected_x_values":[75,125,175,225,250],"parameters":{"tcs_flow_lpm":225,"tcs_flow_m3_s":0.00375}},
+    {"label":"TCS: 250 lpm","rgb":[123,123,122],"tolerance":12,"expected_x_values":[75,125,175,225,250],"parameters":{"tcs_flow_lpm":250,"tcs_flow_m3_s":0.004166666666666667}}
+  ],
+  "source_context": {"manufacturer":"Rittal","product":"CDU In-Rack","article_number":"3343.230","document_edition":"Specification CDU In-Rack VS 7.0, May 2026","chart_title":"CDU In-Rack Cooling capacity @different flow rates (6K ATD)","approach_temperature_difference_K":6,"fws_inlet_temperature_C":27,"fws_inlet_temperature_K":300.15,"coolant_fws":"Water","coolant_tcs":"PG25","source_status":"This is preliminary data. Subject to technical changes.","condition_note":"Conditions transcribed from surrounding PDF page text, not embedded chart pixels."}
+}

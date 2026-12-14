@@ -1,0 +1,28 @@
+{
+  "source_sha256": "9e1846261271b35838b93b47a5a812008b06b1686e64522c644c3f20dda86e38",
+  "pdf_page": 22,
+  "impeller_diameter_mm": 169,
+  "curve_label": "Etanorm 040-025-160; 2900 rpm; 169 mm shaft-power curve",
+  "x_start": 1.25,
+  "x_end": 7.75,
+  "target_count": 131,
+  "dpi_values": [
+    300,
+    150,
+    75
+  ],
+  "guide_points": [
+    [
+      0,
+      1.1
+    ],
+    [
+      9,
+      2.018
+    ]
+  ],
+  "guide_half_width": 0.055,
+  "dark_threshold": 150,
+  "grid_fraction": 0.65,
+  "guide_origin": "Approximate visual straight line through top power curve, from chart inspection; not a fit to reference vertices."
+}

@@ -1,0 +1,65 @@
+test_marker_count_does_not_change_candidates (test_chart_detector.ChartDetectorTests.test_marker_count_does_not_change_candidates) ... ok
+test_other_pages (test_chart_detector.ChartDetectorTests.test_other_pages) ... ok
+test_overview_rejected (test_chart_detector.ChartDetectorTests.test_overview_rejected) ... ok
+test_reference_page (test_chart_detector.ChartDetectorTests.test_reference_page) ... ok
+test_native_image_and_mixed_content (test_diagram_content.ContentTests.test_native_image_and_mixed_content) ... ok
+test_threshold_and_invalid_page (test_diagram_content.ContentTests.test_threshold_and_invalid_page) ... ok
+test_vector_only (test_diagram_content.ContentTests.test_vector_only) ... ok
+test_four_reference_pages (test_efficiency_verifier.EfficiencyTests.test_four_reference_pages) ... ok
+test_sampling_independence (test_efficiency_verifier.EfficiencyTests.test_sampling_independence) ... ok
+test_wrong_page_and_density (test_efficiency_verifier.EfficiencyTests.test_wrong_page_and_density) ... ok
+test_failed_checks_retained (test_excel_exporter.ExcelExporterTests.test_failed_checks_retained) ... ok
+test_other_page_and_sampling_without_verification (test_excel_exporter.ExcelExporterTests.test_other_page_and_sampling_without_verification) ... ok
+test_verified_page22_workbook (test_excel_exporter.ExcelExporterTests.test_verified_page22_workbook) ... ok
+test_bad_settings (test_numerical_extractor.NumericalTests.test_bad_settings) ... ok
+test_counts_and_zip (test_numerical_extractor.NumericalTests.test_counts_and_zip) ... ok
+test_other_pages_and_missing_efficiency (test_numerical_extractor.NumericalTests.test_other_pages_and_missing_efficiency) ... ok
+test_pilot_values (test_numerical_extractor.NumericalTests.test_pilot_values) ... ok
+test_sampling_bounds_and_resolution (test_numerical_extractor.NumericalTests.test_sampling_bounds_and_resolution) ... ok
+test_excel_includes_optional_tables (test_operating_points.OperatingPointTests.test_excel_includes_optional_tables) ... ok
+test_interpolation_and_missing_npsh (test_operating_points.OperatingPointTests.test_interpolation_and_missing_npsh) ... ok
+test_other_pages (test_operating_points.OperatingPointTests.test_other_pages) ... ok
+test_qmin_matches_pilot (test_operating_points.OperatingPointTests.test_qmin_matches_pilot) ... ok
+test_bad_check_remains_review (test_raster_calibration.RasterCalibrationTests.test_bad_check_remains_review) ... ok
+test_identity_and_check_tick_guards (test_raster_calibration.RasterCalibrationTests.test_identity_and_check_tick_guards) ... ok
+test_linear_calibration (test_raster_calibration.RasterCalibrationTests.test_linear_calibration) ... ok
+test_real_cdu (test_raster_calibration.RasterCalibrationTests.test_real_cdu) ... ok
+test_gap_refused (test_raster_curves.RasterCurveTests.test_gap_refused)
+Do not silently interpolate across missing columns of a trace. ... ok
+test_known_centres (test_raster_curves.RasterCurveTests.test_known_centres)
+A synthetic line has known centres and thickness at every column. ... ok
+test_missing_colour_refused (test_raster_curves.RasterCurveTests.test_missing_colour_refused)
+Blank plots cannot produce made-up numerical rows. ... ok
+test_multiple_runs_refused (test_raster_curves.RasterCurveTests.test_multiple_runs_refused)
+Two same-colour curves at the same x cannot be assigned uniquely. ... ok
+test_real_cdu_resolution_and_units (test_raster_curves.RasterCurveTests.test_real_cdu_resolution_and_units)
+Check actual source, sample count independence and explicit SI factors. ... ok
+test_ambiguous_column (test_raster_discrete.DiscreteRasterTests.test_ambiguous_column)
+Do not average two separate same-colour lines. ... ok
+test_colour_column (test_raster_discrete.DiscreteRasterTests.test_colour_column)
+A solid run gives its centre, an absent colour gives None. ... ok
+test_irregular_ticks_fail_linear_fit (test_raster_discrete.DiscreteRasterTests.test_irregular_ticks_fail_linear_fit)
+The CDU horizontal positions cannot use a global linear scale. ... ok
+test_real_cdu_and_guards (test_raster_discrete.DiscreteRasterTests.test_real_cdu_and_guards)
+All five series use labelled x values only, with SI conversions. ... ok
+test_ambiguous_and_grid (test_raster_quality.RasterQualityTests.test_ambiguous_and_grid) ... ok
+test_error_metrics (test_raster_quality.RasterQualityTests.test_error_metrics) ... ok
+test_known_centres_and_missing (test_raster_quality.RasterQualityTests.test_known_centres_and_missing) ... ok
+test_real_resolution_experiment (test_raster_quality.RasterQualityTests.test_real_resolution_experiment) ... ok
+test_continuous_route_and_zip (test_raster_workflow.RasterWorkflowTests.test_continuous_route_and_zip)
+UI-facing route gives identical numerical rows to the CLI backend. ... ok
+test_discrete_route_and_zip (test_raster_workflow.RasterWorkflowTests.test_discrete_route_and_zip)
+Discrete extraction does not create intermediate x values. ... ok
+test_presets_and_source_guards (test_raster_workflow.RasterWorkflowTests.test_presets_and_source_guards)
+Exact source/image only; mismatched configuration cannot be reused. ... ok
+test_request_invalidation_and_blank_configuration (test_raster_workflow.RasterWorkflowTests.test_request_invalidation_and_blank_configuration)
+Changes in effective input produce a new confirmation/result identity. ... ok
+test_linear_calibration (test_shared_diagrams.SharedDiagramTests.test_linear_calibration) ... ok
+test_log_calibration_and_plot_interpolation (test_shared_diagrams.SharedDiagramTests.test_log_calibration_and_plot_interpolation) ... ok
+test_sampling_preserves_domain (test_shared_diagrams.SharedDiagramTests.test_sampling_preserves_domain) ... ok
+test_two_different_component_labels_same_engine (test_shared_diagrams.SharedDiagramTests.test_two_different_component_labels_same_engine) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 25.403s
+
+OK

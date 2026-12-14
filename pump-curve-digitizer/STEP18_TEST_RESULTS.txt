@@ -1,0 +1,31 @@
+test_marker_count_does_not_change_candidates (test_chart_detector.ChartDetectorTests.test_marker_count_does_not_change_candidates) ... ok
+test_other_pages (test_chart_detector.ChartDetectorTests.test_other_pages) ... ok
+test_overview_rejected (test_chart_detector.ChartDetectorTests.test_overview_rejected) ... ok
+test_reference_page (test_chart_detector.ChartDetectorTests.test_reference_page) ... ok
+test_native_image_and_mixed_content (test_diagram_content.ContentTests.test_native_image_and_mixed_content) ... ok
+test_threshold_and_invalid_page (test_diagram_content.ContentTests.test_threshold_and_invalid_page) ... ok
+test_vector_only (test_diagram_content.ContentTests.test_vector_only) ... ok
+test_four_reference_pages (test_efficiency_verifier.EfficiencyTests.test_four_reference_pages) ... ok
+test_sampling_independence (test_efficiency_verifier.EfficiencyTests.test_sampling_independence) ... ok
+test_wrong_page_and_density (test_efficiency_verifier.EfficiencyTests.test_wrong_page_and_density) ... ok
+test_failed_checks_retained (test_excel_exporter.ExcelExporterTests.test_failed_checks_retained) ... ok
+test_other_page_and_sampling_without_verification (test_excel_exporter.ExcelExporterTests.test_other_page_and_sampling_without_verification) ... ok
+test_verified_page22_workbook (test_excel_exporter.ExcelExporterTests.test_verified_page22_workbook) ... ok
+test_bad_settings (test_numerical_extractor.NumericalTests.test_bad_settings) ... ok
+test_counts_and_zip (test_numerical_extractor.NumericalTests.test_counts_and_zip) ... ok
+test_other_pages_and_missing_efficiency (test_numerical_extractor.NumericalTests.test_other_pages_and_missing_efficiency) ... ok
+test_pilot_values (test_numerical_extractor.NumericalTests.test_pilot_values) ... ok
+test_sampling_bounds_and_resolution (test_numerical_extractor.NumericalTests.test_sampling_bounds_and_resolution) ... ok
+test_excel_includes_optional_tables (test_operating_points.OperatingPointTests.test_excel_includes_optional_tables) ... ok
+test_interpolation_and_missing_npsh (test_operating_points.OperatingPointTests.test_interpolation_and_missing_npsh) ... ok
+test_other_pages (test_operating_points.OperatingPointTests.test_other_pages) ... ok
+test_qmin_matches_pilot (test_operating_points.OperatingPointTests.test_qmin_matches_pilot) ... ok
+test_linear_calibration (test_shared_diagrams.SharedDiagramTests.test_linear_calibration) ... ok
+test_log_calibration_and_plot_interpolation (test_shared_diagrams.SharedDiagramTests.test_log_calibration_and_plot_interpolation) ... ok
+test_sampling_preserves_domain (test_shared_diagrams.SharedDiagramTests.test_sampling_preserves_domain) ... ok
+test_two_different_component_labels_same_engine (test_shared_diagrams.SharedDiagramTests.test_two_different_component_labels_same_engine) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 30.836s
+
+OK

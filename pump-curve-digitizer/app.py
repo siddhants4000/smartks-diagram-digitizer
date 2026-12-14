@@ -7,7 +7,7 @@ This file is the entry point of the application. It allows the user to choose
 one of eight cooling components and navigate to that component's page.
 
 The Pumps workspace retains its automatic Etanorm adapter. All component
-workspaces can also use the shared reviewed XY diagram workflow.
+workspaces can use shared reviewed vector and raster diagram workflows.
 
 Run from the project root with: python -m streamlit run app.py
 """
@@ -17,6 +17,7 @@ import streamlit as st
 # module owns the actual Pumps UI; extraction calculations live in src/pump_*.py.
 from pump_workspace import show_pump_workspace
 from diagram_workspace import show_diagram_workspace
+from raster_workspace import show_raster_workspace
 
 # STEP 1 — Configure the browser window before displaying any page content.
 # A wide layout gives the eight equipment cards enough space on a desktop.
@@ -38,42 +39,42 @@ COMPONENTS = {
     "pumps": {
         "name": "Pumps", "symbol": "◉",
         "description": "Head, shaft power, efficiency and NPSH characteristics.",
-        "status": "Automatic Etanorm + reviewed XY mode",
+        "status": "Automatic Etanorm + reviewed vector/raster",
     },
     "chillers": {
         "name": "Chillers", "symbol": "❄",
         "description": "Cooling capacity, power consumption and COP.",
-        "status": "Reviewed XY mode · adapter planned",
+        "status": "Reviewed vector/raster · adapter planned",
     },
     "cooling_towers": {
         "name": "Cooling Towers", "symbol": "▥",
         "description": "Heat rejection, water flow and temperature performance.",
-        "status": "Reviewed XY mode · adapter planned",
+        "status": "Reviewed vector/raster · adapter planned",
     },
     "dry_coolers": {
         "name": "Dry Coolers", "symbol": "✳",
         "description": "Thermal performance, airflow and fan power.",
-        "status": "Reviewed XY mode · adapter planned",
+        "status": "Reviewed vector/raster · adapter planned",
     },
     "cdus": {
         "name": "CDUs", "symbol": "▤",
         "description": "Coolant distribution, flow, pressure and thermal capacity.",
-        "status": "Reviewed XY mode · adapter planned",
+        "status": "Reviewed vector/raster · adapter planned",
     },
     "heat_exchangers": {
         "name": "Heat Exchangers", "symbol": "⇄",
         "description": "Heat transfer, temperatures and pressure drop.",
-        "status": "Reviewed XY mode · adapter planned",
+        "status": "Reviewed vector/raster · adapter planned",
     },
     "crah": {
         "name": "CRAH", "symbol": "≋",
         "description": "Chilled-water air cooling performance and airflow.",
-        "status": "Reviewed XY mode · adapter planned",
+        "status": "Reviewed vector/raster · adapter planned",
     },
     "crac": {
         "name": "CRAC", "symbol": "◈",
         "description": "Refrigerant-based air cooling performance.",
-        "status": "Reviewed XY mode · adapter planned",
+        "status": "Reviewed vector/raster · adapter planned",
     },
 }
 
@@ -120,7 +121,7 @@ def show_sidebar() -> None:
                       on_click=navigate, args=(component_id,), use_container_width=True,
                       type="primary" if st.session_state.active_component == component_id else "secondary")
         st.divider()
-        st.caption("Version 3 · Shared diagram engine")
+        st.caption("Version 3 · Vector and raster workflows")
 
 
 # No explicit inputs; draw the home dashboard and component cards. This page does not load or
@@ -154,7 +155,7 @@ def show_home() -> None:
                               type="primary" if component_id == "pumps" else "secondary",
                               use_container_width=True)
 
-    st.info("Choose any component for reviewed XY extraction. Pumps also has a tested automatic Etanorm adapter. Other automatic adapters are planned.")
+    st.info("Choose any component for reviewed vector or raster extraction. Pumps also has a tested automatic Etanorm adapter. Other automatic adapters are planned.")
     st.caption("Manufacturer data → Structured datasets → Verification → Digital Twin")
 
 
@@ -162,7 +163,7 @@ def show_home() -> None:
 def show_component(component_id: str) -> None:
     """Display a selected component's workspace.
 
-    All components can use the same reviewed XY engine. Pumps additionally
+    All components can use the same reviewed vector or raster engine. Pumps additionally
     offers the existing automatic Etanorm workflow.
     """
     component = COMPONENTS[component_id]
@@ -172,13 +173,17 @@ def show_component(component_id: str) -> None:
     st.write(component["description"])
     st.divider()
 
-    # Component selection sets context only. Choose the diagram engine next.
+    # Component selection sets context only. Route by diagram representation;
+    # axis scale and curve structure are configured within the chosen workflow.
+    modes = ["Reviewed XY diagram", "Reviewed raster diagram"]
     if component_id == "pumps":
-        mode=st.radio("Digitisation workflow",["Automatic KSB Etanorm","Reviewed XY diagram"],horizontal=True)
-        if mode=="Automatic KSB Etanorm":
-            show_pump_workspace()
-        else:
-            show_diagram_workspace(component_id)
+        modes.insert(0, "Automatic KSB Etanorm")
+    mode = st.radio("Digitisation workflow", modes, horizontal=True,
+                    key=f"workflow_{component_id}")
+    if mode == "Automatic KSB Etanorm":
+        show_pump_workspace()
+    elif mode == "Reviewed raster diagram":
+        show_raster_workspace(component_id)
     else:
         show_diagram_workspace(component_id)
 

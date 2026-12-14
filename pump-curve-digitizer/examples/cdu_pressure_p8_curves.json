@@ -1,0 +1,46 @@
+{
+  "source_sha256": "ab86ef8b4269d62ea23cf506e4eeb652be59a408cd952e32e20218666f475b3b",
+  "pdf_page": 8,
+  "image_id": 3,
+  "units": {
+    "x": {
+      "source_unit": "lpm",
+      "output_unit": "m3/s",
+      "factor": 1.6666666666666667e-05
+    },
+    "y": {
+      "source_unit": "bar",
+      "output_unit": "Pa",
+      "factor": 100000
+    }
+  },
+  "curves": [
+    {
+      "label": "Water",
+      "rgb": [
+        229,
+        0,
+        63
+      ],
+      "tolerance": 65
+    },
+    {
+      "label": "Water + 25% Glycol",
+      "rgb": [
+        11,
+        128,
+        186
+      ],
+      "tolerance": 65
+    }
+  ],
+  "source_context": {
+    "manufacturer": "Rittal",
+    "product": "Coolant Distribution Unit In-Rack",
+    "article_number": "3343.230",
+    "document_edition": "Specification CDU In-Rack VS 7.0, May 2026",
+    "source_status": "This is preliminary data. Subject to technical changes.",
+    "chart_title": "Pressure drop FWS circuit",
+    "condition_note": "Fluid labels are taken from this chart legend. No additional operating conditions inferred."
+  }
+}

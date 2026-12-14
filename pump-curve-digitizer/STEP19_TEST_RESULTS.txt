@@ -1,0 +1,9 @@
+test_bad_check_remains_review (test_raster_calibration.RasterCalibrationTests.test_bad_check_remains_review) ... ok
+test_identity_and_check_tick_guards (test_raster_calibration.RasterCalibrationTests.test_identity_and_check_tick_guards) ... ok
+test_linear_calibration (test_raster_calibration.RasterCalibrationTests.test_linear_calibration) ... ok
+test_real_cdu (test_raster_calibration.RasterCalibrationTests.test_real_cdu) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.279s
+
+OK

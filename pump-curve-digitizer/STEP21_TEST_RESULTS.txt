@@ -1,0 +1,27 @@
+test_bad_check_remains_review (test_raster_calibration.RasterCalibrationTests.test_bad_check_remains_review) ... ok
+test_identity_and_check_tick_guards (test_raster_calibration.RasterCalibrationTests.test_identity_and_check_tick_guards) ... ok
+test_linear_calibration (test_raster_calibration.RasterCalibrationTests.test_linear_calibration) ... ok
+test_real_cdu (test_raster_calibration.RasterCalibrationTests.test_real_cdu) ... ok
+test_gap_refused (test_raster_curves.RasterCurveTests.test_gap_refused)
+Do not silently interpolate across missing columns of a trace. ... ok
+test_known_centres (test_raster_curves.RasterCurveTests.test_known_centres)
+A synthetic line has known centres and thickness at every column. ... ok
+test_missing_colour_refused (test_raster_curves.RasterCurveTests.test_missing_colour_refused)
+Blank plots cannot produce made-up numerical rows. ... ok
+test_multiple_runs_refused (test_raster_curves.RasterCurveTests.test_multiple_runs_refused)
+Two same-colour curves at the same x cannot be assigned uniquely. ... ok
+test_real_cdu_resolution_and_units (test_raster_curves.RasterCurveTests.test_real_cdu_resolution_and_units)
+Check actual source, sample count independence and explicit SI factors. ... ok
+test_ambiguous_column (test_raster_discrete.DiscreteRasterTests.test_ambiguous_column)
+Do not average two separate same-colour lines. ... ok
+test_colour_column (test_raster_discrete.DiscreteRasterTests.test_colour_column)
+A solid run gives its centre, an absent colour gives None. ... ok
+test_irregular_ticks_fail_linear_fit (test_raster_discrete.DiscreteRasterTests.test_irregular_ticks_fail_linear_fit)
+The CDU horizontal positions cannot use a global linear scale. ... ok
+test_real_cdu_and_guards (test_raster_discrete.DiscreteRasterTests.test_real_cdu_and_guards)
+All five series use labelled x values only, with SI conversions. ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.209s
+
+OK
