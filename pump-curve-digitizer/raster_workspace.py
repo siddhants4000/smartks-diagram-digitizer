@@ -10,6 +10,7 @@ from pathlib import Path
 
 import streamlit as st
 from src.diagrams.pdf import page_count
+from src.diagrams.excel import export_diagram_excel
 from src.diagrams.content import inspect_content
 from src.diagrams.raster_calibration import native_chart, calibrate_raster
 from src.diagrams.raster_workflow import (
@@ -60,7 +61,7 @@ def edit_configuration(initial, mode, key):
     return {'discrete': json.loads(a)}
 
 
-def display_result(result, key, page, image_id):
+def display_result(result, key, page, image_id, component_id):
     """Show exact backend output and offer a downloadable evidence archive."""
     continuous = result['mode'] == CONTINUOUS
     st.subheader('4. Extracted data and verification')
@@ -102,6 +103,16 @@ def display_result(result, key, page, image_id):
                        export_reviewed_raster(result),
                        file_name=f'raster_page_{page}_image_{image_id}_{result["mode"]}.zip',
                        mime='application/zip', key=key+'_download')
+    # The workbook is built from the same saved result as the CSV archive.
+    try:
+        workbook = export_diagram_excel(result, component_id, result['mode'])
+        st.download_button('Download consolidated Excel workbook', workbook,
+                           file_name=f'raster_page_{page}_image_{image_id}_{result["mode"]}.xlsx',
+                           mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                           key=key+'_excel')
+    except Exception as exc:
+        st.warning(f'Excel export unavailable: {exc}. The original CSV ZIP remains available.')
+
 
 
 def show_raster_workspace(component_id):
@@ -219,4 +230,4 @@ def show_raster_workspace(component_id):
             st.caption('Review the configuration or source image. No numerical export is produced for this failed request.')
     saved=st.session_state.get(key+'_result')
     if confirmed and saved and saved[0]==request:
-        display_result(saved[1], key, page, image_id)
+        display_result(saved[1], key, page, image_id, component_id)

@@ -7,7 +7,9 @@ import hashlib
 import json
 import streamlit as st
 from src.diagrams.pdf import page_count
+from src.diagrams.excel import export_diagram_excel
 from src.diagrams.xy import inspect_xy,list_paths,extract_xy,export_xy_zip
+from src.diagrams.vector_review import UNIT_OPTIONS, review_vector_result
 
 
 def parse_ticks(text):
@@ -86,16 +88,32 @@ def show_diagram_workspace(component_id):
     ids=st.multiselect('Select curve path IDs using the numbered preview',[r['path_index'] for r in paths],key=key+'_ids')
     samples=int(st.number_input('Export samples per curve',min_value=2,max_value=1000,value=100,key=key+'_samples'))
     markers=int(st.number_input('Overlay markers per curve',min_value=2,max_value=200,value=20,key=key+'_markers'))
+    # Optional, explicit review settings are independent of the geometry engine.
+    # Nothing is inferred from a manufacturer label or a component name.
+    with st.expander('Optional curve labels, units and held-out calibration checks', expanded=True):
+        st.caption('Select conversions only after checking the printed units. Keep as printed if uncertain.')
+        x_unit=st.selectbox('X output unit conversion',list(UNIT_OPTIONS),key=key+'_xu')
+        y_unit=st.selectbox('Y output unit conversion',list(UNIT_OPTIONS),key=key+'_yu')
+        labels={i: st.text_input(f'Curve label for path {i}',value=f'Path {i}',key=key+f'_label_{i}') for i in ids}
+        st.caption('Optional check ticks must NOT be included in the fit ticks above. '
+                   'Move a reviewed interior tick from the fit list to the check list; '
+                   'retain at least two fit ticks (prefer three or more).')
+        x_check=st.text_area('X held-out ticks: PDF coordinate, printed value',key=key+'_xcheck')
+        y_check=st.text_area('Y held-out ticks: PDF coordinate, printed value',key=key+'_ycheck')
+        tolerance=float(st.number_input('Held-out tolerance (PDF points)',min_value=0.01,max_value=5.0,value=1.0,step=0.1,key=key+'_tol'))
     # Confirmation is specific to this configuration; changing an axis, path
     # or sampling setting resets the confirmation rather than reusing it.
-    settings=(page,tuple(bounds),tuple(ids),xt,yt,x_label,y_label,xs,ys,samples,markers)
+    settings=(page,tuple(bounds),tuple(ids),xt,yt,x_label,y_label,xs,ys,samples,markers,
+              x_unit,y_unit,tuple(labels.items()),x_check,y_check,tolerance)
     confirmation_id=hashlib.sha256(repr(settings).encode()).hexdigest()[:16]
-    confirm=st.checkbox('I checked the selected paths, axis labels, scales and tick positions against the PDF.',key=key+'_confirm_'+confirmation_id)
+    confirm=st.checkbox('I checked paths, curve labels, printed units, conversions, scales and all tick positions against the PDF.',key=key+'_confirm_'+confirmation_id)
     request=settings+(confirm,upload.name)
     # Tie results to all inputs: any change requires a fresh extraction.
     if st.button('Digitise reviewed curves',disabled=not confirm or not ids or not x_label or not y_label,key=key+'_run'):
         try:
             result=extract_xy(pdf,page,upload.name,bounds,ids,parse_ticks(xt),parse_ticks(yt),x_label,y_label,xs,ys,samples,markers)
+            result=review_vector_result(result,x_unit=x_unit,y_unit=y_unit,curve_labels=labels,
+                                        x_checks=parse_ticks(x_check),y_checks=parse_ticks(y_check),tolerance=tolerance)
             st.session_state[key+'_result']=(request,result)
         except Exception as exc:
             st.session_state.pop(key+'_result',None); st.error(str(exc))
@@ -103,6 +121,22 @@ def show_diagram_workspace(component_id):
     if saved is None or saved[0]!=request: return
     result=saved[1]
     st.success(f"{len(result['raw'])} raw vertices; {len(result['sampled'])} sampled values. Independent review pending.")
+    review=result['metadata']['vector_review']
+    checks=[dict(axis=a,**r) for a,rows in review['held_out_checks'].items() for r in rows]
+    st.caption('Output units: '+review['units']['x']['output_unit']+' / '+review['units']['y']['output_unit'])
+    if checks: st.dataframe(checks,use_container_width=True)
+    if not all(review['held_out_checks'].values()):
+        st.warning('One or both axes have no held-out check; independent validation pending.')
     st.image(result['overlay']); st.dataframe(result['summary'],use_container_width=True)
     st.dataframe(result['sampled'][:100],use_container_width=True)
     st.download_button('Download diagram CSVs and evidence',export_xy_zip(result),file_name=f'diagram_page_{page}.zip',mime='application/zip',key=key+'_download')
+
+    # Export the already reviewed result; never run extraction again for Excel.
+    try:
+        workbook=export_diagram_excel(result, component_id, 'vector')
+        st.download_button('Download consolidated Excel workbook', workbook,
+                           file_name=f'diagram_page_{page}.xlsx',
+                           mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                           key=key+'_excel')
+    except Exception as exc:
+        st.warning(f'Excel export unavailable: {exc}. The original CSV ZIP remains available.')

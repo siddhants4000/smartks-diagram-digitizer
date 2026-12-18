@@ -1,0 +1,48 @@
+test_marker_count_does_not_change_candidates (test_chart_detector.ChartDetectorTests.test_marker_count_does_not_change_candidates) ... ok
+test_other_pages (test_chart_detector.ChartDetectorTests.test_other_pages) ... ok
+test_overview_rejected (test_chart_detector.ChartDetectorTests.test_overview_rejected) ... ok
+test_reference_page (test_chart_detector.ChartDetectorTests.test_reference_page) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 17.768s
+
+OK
+test_four_reference_pages (test_efficiency_verifier.EfficiencyTests.test_four_reference_pages) ... ok
+test_sampling_independence (test_efficiency_verifier.EfficiencyTests.test_sampling_independence) ... ok
+test_wrong_page_and_density (test_efficiency_verifier.EfficiencyTests.test_wrong_page_and_density) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.698s
+
+OK
+
+The longer multi-suite regression command reached the environment time limit; above are completed groups only. Missing Step 18–21 modules also prevent a full reconstructed regression. The following targeted runs were performed separately (all passed):
+test_continuous_and_metadata (test_diagram_excel.DiagramExcelTests.test_continuous_and_metadata) ... ok
+test_discrete_flags_and_no_interpolation (test_diagram_excel.DiagramExcelTests.test_discrete_flags_and_no_interpolation) ... ok
+test_guards_and_component_independence (test_diagram_excel.DiagramExcelTests.test_guards_and_component_independence) ... ok
+test_vector_values_and_units (test_diagram_excel.DiagramExcelTests.test_vector_values_and_units) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.484s
+
+OK
+test_linear_calibration (test_shared_diagrams.SharedDiagramTests.test_linear_calibration) ... ok
+test_log_calibration_and_plot_interpolation (test_shared_diagrams.SharedDiagramTests.test_log_calibration_and_plot_interpolation) ... ok
+test_sampling_preserves_domain (test_shared_diagrams.SharedDiagramTests.test_sampling_preserves_domain) ... ok
+test_two_different_component_labels_same_engine (test_shared_diagrams.SharedDiagramTests.test_two_different_component_labels_same_engine) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.188s
+
+OK
+test_conversion_labels_and_preservation (test_vector_review.VectorReviewTests.test_conversion_labels_and_preservation) ... ok
+test_explicit_choices_and_temperature (test_vector_review.VectorReviewTests.test_explicit_choices_and_temperature) ... ok
+test_heldout_checks_linear_and_log (test_vector_review.VectorReviewTests.test_heldout_checks_linear_and_log) ... ok
+test_real_ksb_head (test_vector_review.VectorReviewTests.test_real_ksb_head) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.064s
+
+OK
+
+19 distinct completed tests passed across chart detector (4), efficiency (3), Excel (4), shared diagrams (4), vector review (4). No full 55-test result claimed. Streamlit unavailable; UI not executed.

@@ -1,0 +1,18 @@
+Step 24 — actual development verification
+
+Four new exporter tests: PASS (4/4)
+- test_continuous_and_metadata
+- test_discrete_flags_and_no_interpolation
+- test_guards_and_component_independence
+- test_vector_values_and_units
+
+Existing shared diagram tests: PASS (4/4)
+Both updated workspace files and exporter: Python compilation successful.
+
+Actual Step 23 UI export inputs (CSV values parsed using their original field types, metadata and PNGs retained):
+- CDU pressure, 100 samples: 1028 raw, 200 sampled, 2 calibration checks, 0 flags, 3 embedded images. PASS.
+- CDU pressure, 40 samples: 1028 raw, 80 sampled, 2 calibration checks, 0 flags, 3 embedded images. PASS.
+- CDU capacity: 23 labelled points, 1 calibration check, 1 review flag, 2 embedded images. PASS.
+All table row counts and fields matched; numeric values compared with relative/absolute tolerance 1e-14 to allow Excel's numeric representation; all source PNGs retained byte-for-byte. ZIP CRCs, workbook XML and numeric/text cell types checked. No formula cells generated.
+
+Partial regression on original archive: chart detector (4), efficiency verifier (3), existing pump Excel exporter (3), and first two numerical extractor tests passed before the tool time limit interrupted the run. Full regression NOT claimed. Existing Step 23 full suite previously passed 47/47 on user's laptop. Expected local count after adding four tests: 51. Raster backend modules from Steps 18–21 not fully available in this session; verification used actual user UI exports instead of rerunning those backends. Streamlit unavailable here; browser and native Excel appearance remain to be checked locally.
