@@ -28,7 +28,7 @@ class NumericalTests(unittest.TestCase):
         self.assertEqual(r['metadata']['missing_npsh_diameters_mm'], [165,155,145])
         with zipfile.ZipFile(io.BytesIO(export_zip(r))) as z:
             self.assertIsNone(z.testzip())
-            self.assertEqual(len(list(csv.DictReader(io.StringIO(z.read('raw_head.csv').decode('utf-8-sig'))))),3312)
+            self.assertEqual(len(list(csv.DictReader(io.StringIO(z.read('raw_head.csv').decode('utf-8-sig')), delimiter='\t'))),3312)
 
     def test_sampling_bounds_and_resolution(self):
         r = self.result

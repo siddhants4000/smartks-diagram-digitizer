@@ -99,7 +99,7 @@ def display_result(result, key, page, image_id, component_id):
                'Calibration checks and software tests are not overall accuracy certification.')
     with st.expander('Metadata and assumptions'):
         st.json(result['metadata'])
-    st.download_button('Download numerical CSVs and verification evidence (ZIP)',
+    st.download_button('Download tab-separated CSVs and verification evidence (ZIP)',
                        export_reviewed_raster(result),
                        file_name=f'raster_page_{page}_image_{image_id}_{result["mode"]}.zip',
                        mime='application/zip', key=key+'_download')

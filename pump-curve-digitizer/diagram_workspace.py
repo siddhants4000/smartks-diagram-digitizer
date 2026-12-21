@@ -8,6 +8,7 @@ import json
 import streamlit as st
 from src.diagrams.pdf import page_count
 from src.diagrams.excel import export_diagram_excel
+from src.diagrams.export import csv_bytes
 from src.diagrams.xy import inspect_xy,list_paths,extract_xy,export_xy_zip
 from src.diagrams.vector_review import UNIT_OPTIONS, review_vector_result
 
@@ -85,6 +86,11 @@ def show_diagram_workspace(component_id):
     if not paths: st.warning('No supported increasing-x paths found. Try a different panel or threshold.'); return
     with st.expander('Numbered curve candidates',expanded=True):
         st.image(overlay); st.dataframe(paths,use_container_width=True)
+        # The built-in Streamlit table menu downloads comma-separated, unformatted
+        # source values; use this explicit export for the requested tab/two-decimal file.
+        st.download_button('Download path candidates (tab-separated, 2 decimals)',
+                           csv_bytes(paths), file_name=f'vector_paths_page_{page}.tsv',
+                           mime='text/tab-separated-values', key=key+'_paths_tsv')
     ids=st.multiselect('Select curve path IDs using the numbered preview',[r['path_index'] for r in paths],key=key+'_ids')
     samples=int(st.number_input('Export samples per curve',min_value=2,max_value=1000,value=100,key=key+'_samples'))
     markers=int(st.number_input('Overlay markers per curve',min_value=2,max_value=200,value=20,key=key+'_markers'))
@@ -129,7 +135,7 @@ def show_diagram_workspace(component_id):
         st.warning('One or both axes have no held-out check; independent validation pending.')
     st.image(result['overlay']); st.dataframe(result['summary'],use_container_width=True)
     st.dataframe(result['sampled'][:100],use_container_width=True)
-    st.download_button('Download diagram CSVs and evidence',export_xy_zip(result),file_name=f'diagram_page_{page}.zip',mime='application/zip',key=key+'_download')
+    st.download_button('Download tab-separated CSVs and evidence',export_xy_zip(result),file_name=f'diagram_page_{page}.zip',mime='application/zip',key=key+'_download')
 
     # Export the already reviewed result; never run extraction again for Excel.
     try:

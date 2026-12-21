@@ -1,8 +1,8 @@
 # SMART-KS Cooling Component Data Digitizer — Developer guide
 
-**Version 3 | Architecture, maintenance and validation**
+**Final documented prototype | Architecture, maintenance and validation | 18 December 2026**
 
-This guide describes the supplied project snapshot through Step 25. For installation and UI walkthroughs see [README.md](README.md). The aim is to digitise manufacturer characteristic diagrams without duplicating generic mathematics for every cooling component. The code is a research prototype, not an engineering certification tool.
+This guide describes the supplied source snapshot through Step 25, with final Step 26 regression and numerical verification results. For installation and UI walkthroughs see [README.md](README.md). The aim is to digitise manufacturer characteristic diagrams without duplicating generic mathematics for every cooling component. The code is a research prototype, not an engineering certification tool.
 
 ## 1. Repository and execution
 
@@ -22,7 +22,7 @@ tests/                         unittest regression suite
 requirements*.txt              Backend and UI dependencies
 ```
 
-Run from root with `python -m pip install -r requirements.txt -r requirements-ui.txt` and `python -m streamlit run app.py`. PyMuPDF reads PDF geometry/text/images; NumPy handles fitting and sampling; Streamlit handles interaction; XlsxWriter writes workbooks; pandas and matplotlib support historical scripts. No external service is required. `Launch_SMART_KS.bat` starts a loopback-bound server on Windows.
+Run from root with `python -m pip install -r requirements.txt -r requirements-ui.txt` and `python -m streamlit run app.py`. PyMuPDF reads PDF geometry/text/images; NumPy handles fitting and sampling; Streamlit handles interaction; XlsxWriter writes workbooks; pandas and matplotlib support historical scripts. No external service is required. `Launch_SMART_KS.bat` starts a loopback-bound server on Windows. Final regression used Python 3.13.5; earlier local development also used Python 3.14. Reference PDFs are local inputs ignored by `.gitignore`, so a fresh clone may require obtaining them separately through permitted project channels.
 
 **Duplicate files:** the supplied archive contains `src/pump_workspace.py`, `src/excel.py` and `src/vector_review.py` in addition to the active root workspace and `src/diagrams/` modules. Current root UI imports the latter active paths. Do not edit the duplicate copies expecting the UI to change. They are retained in this documentation-only update; audit other callers before deleting them.
 
@@ -76,7 +76,7 @@ The UI owns inputs, review confirmations, previews and download state; backends 
 
 ### Calibration and sampling
 
-For coordinate p, linear value = a*p+b; logarithmic value = 10**(a*p+b). `fit_axis()` fits physical values or log10 values with NumPy, requires three ticks by default, rejects duplicate/non-finite coordinates, wrong direction and residual above 0.2% of fitted scale span. `fit_linear_axis()` is the legacy automatic linear route. X slope positive, Y negative for top-left origin. PDF coordinates are points; raster coordinates are native pixels. `invert()` maps values back to coordinates for review. Held-out ticks are excluded from fit; vector default tolerance 1 PDF point (optional), raster 1.5 pixels (required for calibrated axes). These are positional consistency thresholds, not physical uncertainty bounds.
+For coordinate p, linear value = a*p+b; logarithmic value = 10**(a*p+b). `fit_axis()` fits physical values or log10 values with NumPy, requires three ticks by default (the reviewed vector extractor explicitly permits two), rejects duplicate/non-finite coordinates, wrong direction and residual above 0.2% of fitted scale span. Three or more fit ticks are recommended, since two cannot independently establish a fit residual. `fit_linear_axis()` is the legacy automatic linear route. X slope positive, Y negative for top-left origin. PDF coordinates are points; raster coordinates are native pixels. `invert()` maps values back to coordinates for review. Held-out ticks are excluded from fit; vector default tolerance 1 PDF point (optional), raster 1.5 pixels (required for calibrated axes). These are positional consistency thresholds, not physical uncertainty bounds.
 
 `sample_plot()` interpolates in plotted space, preserving logarithmic geometry; `sample_linear()` handles bounded physical-flow sampling. Raw rows remain separate. No extrapolation beyond observed domains. Marker count controls display only. Discrete labelled positions must not be resampled.
 
@@ -126,7 +126,9 @@ Vector conversion registry supports identity/as-printed and explicit factors/off
 
 The JSON examples are executable reference configurations, not generic defaults. See [examples/](examples/). Continuous uses separate calibration and curve objects; discrete uses one object. `bounds_px` is left/top/right/bottom; axis tick pairs are coordinate then physical value. `source_sha256`, `pdf_page`, `image_id`, `width_px`, `height_px` identify the native image. Axis keys: `source_label`, `unit`, `scale`, `fit_ticks`, `check_ticks`; discrete x uses `label_positions`. Curves contain `label`, `rgb`, `tolerance`; discrete also requires `expected_x_values` and may carry `parameters`. Units map x/y to `source_unit`, `output_unit`, `factor`. `source_context` stores reviewed conditions. Consult actual example files for exact syntax. Raster calibration tolerance is fixed in the current backend, not a configurable JSON field.
 
-Generic vector result has raw/sampled/summary/metadata and overlay; continuous raster has raw/sampled/summary/metadata and prepared/calibration/curve evidence; discrete has points/summary/metadata and prepared/curve evidence. `x_value`/`y_value` represent selected output units when converted; source fields preserve original calibrated values. Legacy vector as-printed results remain valid. Read unit metadata, not assumptions. Excel copies values into numeric cells, retains review flags and metadata, embeds evidence and does not recompute. CSV ZIP is the full-precision evidence archive. Generic Excel sheet layout is documented in the user guide. Keep specialised pump schema separate. Do not silently change field semantics; document migration and test consumers.
+Generic vector result has raw/sampled/summary/metadata and overlay; continuous raster has raw/sampled/summary/metadata and prepared/calibration/curve evidence; discrete has points/summary/metadata and prepared/curve evidence. `x_value`/`y_value` represent selected output units when converted; source fields preserve original calibrated values. Legacy vector as-printed results remain valid. Read unit metadata, not assumptions. Excel copies values into numeric cells, retains review flags and metadata, embeds evidence and does not recompute. Application CSV downloads (including ZIP members named `.csv` for backwards-compatible filenames) now use `delimiter="\t"` and `format_export_number()` from `src/diagrams/export.py`. Human-readable floating values have two decimals; tiny nonzero SI values use two-decimal scientific notation. This is a presentation format and **is lossy**. Source numeric objects and extraction results remain unrounded; workbook numeric cells keep their stored precision and only display two decimals (scientific for tiny numbers). JSON metadata is not rounded. Historical standalone pilot scripts outside the shared application exporter retain their existing CSV conventions. Streamlit's built-in dataframe menu also retains its own CSV convention; the reviewed vector candidate table has an explicit TSV download. Generic Excel sheet layout is documented in the user guide. Keep specialised pump schema separate. Do not silently change field semantics; document migration and test consumers.
+
+**Migration note:** existing code that consumes application-generated CSV ZIP members must set `delimiter="\t"` when reading. Comma-separated files created by earlier versions and the historical standalone scripts are unchanged. Keep two-decimal exports out of iterative numerical calculations; use internal floats or the Excel workbook and preserve original source metadata for reproducibility.
 
 ## 7. Command-line tools and reproducibility
 
@@ -148,7 +150,20 @@ Reference SHA-256 (verified against supplied archive):
 
 ## 8. Validation evidence and limitations
 
-The last confirmed complete local regression before Step 25 was 51/51 tests (17.781 s). Step 25 adds four tests; expected total is 55. During this documentation audit a fresh regression attempt reached the raster workflow tests but exceeded the execution time limit; no new full-suite pass is claimed. Both reference PDFs are present and match the expected hashes. Historical `TEST_REPORT.md`, `STEP*_TEST_RESULTS.txt`, `test_results.txt` and `DEVELOPMENT_LOG.md` are retained as dated development evidence, not current instructions. Some real-PDF tests skip if exact files are absent. Review skip counts.
+**Step 27 export-format regression (18 December 2026):** **59/59 automated tests passed** after the tab-separated/two-decimal export changes, including four new formatting tests and all 55 pre-existing tests. See `STEP27_TEST_RESULTS.txt` in the delivered update package (the test log is not necessarily tracked in GitLab). This verifies the Python backends on the included reference PDFs, not browser toolbar behaviour; Streamlit's own dataframe CSV menu is outside the application's formatting control.
+
+
+**Step 27 export-format regression (18 December 2026):** **59/59 automated tests passed** after the tab-separated/two-decimal export changes, including four new formatting tests and all 55 pre-existing tests. See `STEP27_TEST_RESULTS.txt` in the delivered update package (the test log is not necessarily tracked in GitLab). This verifies the Python backends on the included reference PDFs, not browser toolbar behaviour; Streamlit's own dataframe CSV menu is outside the application's formatting control.
+
+
+**Step 27 export-format regression (18 December 2026):** **59/59 automated tests passed** after the tab-separated/two-decimal export changes, including four new formatting tests and all 55 pre-existing tests. See `STEP27_TEST_RESULTS.txt` in the delivered update package (the test log is not necessarily tracked in GitLab). This verifies the Python backends on the included reference PDFs, not browser toolbar behaviour; Streamlit's own dataframe CSV menu is outside the application's formatting control.
+
+
+**Final Step 26 verification (18 December 2026):** All **55/55 automated tests passed** in **37.333 seconds** on Python **3.13.5**, with no reported errors, failures or skips, against `SMARTKS_Step26_Documented_Project.zip`. This supersedes the earlier 51-test baseline. All main source modules also compiled successfully. The test run verified the source snapshot; the GitLab remote and browser-based Streamlit UI were **not** independently exercised by this run. Local UI smoke testing is still recommended before handover.
+
+Independent graphical cross-checks also passed: **14/14** CDU page 8 pressure-drop points, **23/23** CDU page 8 labelled cooling-capacity points, **14/14** CDU page 9 temperature-difference points, and **6/6** approximate KSB head-curve visual readings (57 checks total). The KSB reviewed vector example also passed **2/2** held-out calibration ticks. These compare extracted results with **graphically read source diagrams**, not independently measured physical performance; they are not certification or universal manufacturer coverage. One CDU capacity point (TCS 225 lpm, FWS 75 lpm, approximately 43.02 kW) still has a `low_colour_support_review` flag and requires human review before engineering use.
+
+The detailed `FINAL_VALIDATION_REPORT.md`, `regression_tests.log`, numerical spot-check CSVs and overlays were delivered separately in `SMARTKS_Final_Validation_Evidence.zip`. They are **not automatically present in this source repository**. The original reference PDFs match the hashes below in the validated source snapshot, but may be absent from a fresh GitLab clone because `input/` is ignored. Historical `TEST_REPORT.md`, `STEP*_TEST_RESULTS.txt`, `test_results.txt` and `DEVELOPMENT_LOG.md` remain dated development evidence, not superseding the final verification. If exact source PDFs are missing, review test skip counts rather than treating a passing suite as source-PDF validation.
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -162,7 +177,7 @@ python -m unittest discover -s tests -p "test_raster*.py" -v
 | CDU page 8 image 3 | 510 water + 518 glycol raw estimates; 200 samples at 100/curve; 2 checks |
 | CDU page 8 image 4 | 5 curves, 23 labelled points, 1 low-support flag |
 | Step 25 negative check | Change held-out Q=4 to 4.1 at same coordinate; reject extraction |
-| New chart (e.g. CDU page 9 image 3) | New source-specific configuration; no confirmed regression result yet |
+| CDU page 9 image 3 | 2 ATD/server ΔT curves; 876 raw and 80 sampled points; 2 calibration checks and 14 independent graphical points pass; source-bound JSON is in the separate validation evidence package |
 
 ### Controlled resolution experiment
 
@@ -225,9 +240,9 @@ The following index is generated from the actual Python source in the supplied s
 
 | Function | Purpose |
 |---|---|
-| [`parse_ticks()`](diagram_workspace.py#L15) | Parse one 'PDF coordinate, printed value' pair per line. |
-| [`format_ticks()`](diagram_workspace.py#L30) | Display suggested coordinate/value pairs in an editable text field. |
-| [`show_diagram_workspace()`](diagram_workspace.py#L35) | Render upload, diagram choice, reviewed calibration and export controls. |
+| [`parse_ticks()`](diagram_workspace.py#L16) | Parse one 'PDF coordinate, printed value' pair per line. |
+| [`format_ticks()`](diagram_workspace.py#L31) | Display suggested coordinate/value pairs in an editable text field. |
+| [`show_diagram_workspace()`](diagram_workspace.py#L36) | Render upload, diagram choice, reviewed calibration and export controls. |
 
 ### `extract_discrete_raster_chart.py`
 
@@ -312,7 +327,8 @@ The following index is generated from the actual Python source in the supplied s
 
 | Function | Purpose |
 |---|---|
-| [`csv_bytes()`](src/diagrams/export.py#L7) | Write one table as a UTF-8 CSV (BOM for Windows Excel compatibility). |
+| [`format_export_number()`](src/diagrams/export.py#L13) | Display ordinary floats to two decimals and small nonzero values in scientific notation. |
+| [`csv_bytes()`](src/diagrams/export.py#L33) | Write UTF-8 tab-separated rows with BOM and two-decimal numeric values. |
 
 ### `src/diagrams/geometry.py`
 

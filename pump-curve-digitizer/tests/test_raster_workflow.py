@@ -60,7 +60,7 @@ class RasterWorkflowTests(unittest.TestCase):
         with ZipFile(io.BytesIO(export_reviewed_raster(result))) as z:
             self.assertIsNone(z.testzip())
             self.assertEqual(set(z.namelist()),{'raw.csv','sampled.csv','summary.csv','metadata.json','prepared_chart.png','curve_overlay.png','calibration_overlay.png'})
-            rows=list(csv.DictReader(io.StringIO(z.read('sampled.csv').decode('utf-8-sig'))))
+            rows=list(csv.DictReader(io.StringIO(z.read('sampled.csv').decode('utf-8-sig')), delimiter='\t'))
             self.assertEqual(len(rows),200)
             self.assertEqual(json.loads(z.read('metadata.json'))['calibration']['checks_passed'],2)
 
@@ -75,7 +75,7 @@ class RasterWorkflowTests(unittest.TestCase):
         with ZipFile(io.BytesIO(export_reviewed_raster(result))) as z:
             self.assertIsNone(z.testzip())
             self.assertEqual(set(z.namelist()),{'points.csv','summary.csv','metadata.json','prepared_chart.png','curve_overlay.png'})
-            self.assertEqual(len(list(csv.DictReader(io.StringIO(z.read('points.csv').decode('utf-8-sig'))))),23)
+            self.assertEqual(len(list(csv.DictReader(io.StringIO(z.read('points.csv').decode('utf-8-sig')), delimiter='\t'))),23)
 
     def test_request_invalidation_and_blank_configuration(self):
         """Changes in effective input produce a new confirmation/result identity."""

@@ -93,7 +93,11 @@ def export_diagram_excel(result, component, mode):
         book.set_properties({'title':'SMART-KS reviewed diagram data', 'comments':'Preliminary graphical estimates; independent validation pending.'})
         header = book.add_format({'bold':True,'bg_color':'#174B63','font_color':'#FFFFFF','text_wrap':True,'valign':'vcenter'})
         text = book.add_format({'valign':'top','text_wrap':True})
-        numeric = book.add_format({'num_format':'General','valign':'top'})
+        # Display two decimals while retaining the stored engineering value.
+        # Values below 0.01 (e.g. flow in m3/s) use two-decimal scientific
+        # notation to avoid an apparently zero result.
+        numeric = book.add_format({'num_format':'0.00','valign':'top'})
+        tiny_numeric = book.add_format({'num_format':'0.00E+00','valign':'top'})
         integer = book.add_format({'num_format':'0','valign':'top'})
         warning = book.add_format({'bg_color':'#FFF0D2','font_color':'#854B08','text_wrap':True,'valign':'top'})
         def cell(ws, r, c, value, fmt=None):
@@ -103,7 +107,9 @@ def export_diagram_excel(result, component, mode):
             if isinstance(value,bool): ws.write_boolean(r,c,value,fmt); return
             if isinstance(value,Real):
                 if not math.isfinite(value): raise ValueError('Non-finite workbook value.')
-                ws.write_number(r,c,value,fmt or (integer if isinstance(value,Integral) else numeric)); return
+                display = (integer if isinstance(value, Integral) else
+                           tiny_numeric if value != 0 and abs(value) < 0.01 else numeric)
+                ws.write_number(r,c,value,fmt or display); return
             if not isinstance(value,str): value=json.dumps(value,ensure_ascii=False,allow_nan=False)
             if len(value)>32767: raise ValueError('Metadata exceeds Excel cell length; use the existing ZIP export.')
             ws.write_string(r,c,value,fmt or text)

@@ -280,7 +280,7 @@ def show_numerical_workspace(pdf_bytes, filename, page, file_id, detected):
     import pandas as pd  # Installed as a Streamlit dependency.
     st.scatter_chart(pd.DataFrame(selected), x="flow_m3_h", y=y)
     st.dataframe(selected, hide_index=True, use_container_width=True)
-    st.download_button("Download numerical data (CSV ZIP)", export_zip(data), file_name=f"pump_page_{page}_numerical.zip", mime="application/zip")
+    st.download_button("Download numerical data (tab-separated CSV ZIP)", export_zip(data), file_name=f"pump_page_{page}_numerical.zip", mime="application/zip")
     st.caption("The ZIP contains separate raw and sampled tables, calculated efficiency if enabled, summary and source/calibration metadata. Published efficiency checks and the formatted workbook are available below.")
     # Pass the same numerical result to published efficiency verification and
     # Qmin/operating-point generation, then supply their evidence to the Excel exporter.
@@ -334,7 +334,7 @@ def show_efficiency_verification(pdf_bytes, page, file_id, request, data):
     cols[2].metric("Maximum difference (pp)", f"{report['max_difference_pp']:.4f}")
     st.image(verified['preview_png'], caption="Blue: comparison passes; red: comparison fails. Inspect all marked ticks against the source.", use_container_width=True)
     st.dataframe(verified['rows'], hide_index=True, use_container_width=True)
-    st.download_button("Download published efficiency checks (CSV)", csv_bytes(verified['rows']), file_name=f"pump_page_{page}_efficiency_checks.csv", mime="text/csv")
+    st.download_button("Download published efficiency checks (tab-separated CSV)", csv_bytes(verified['rows']), file_name=f"pump_page_{page}_efficiency_checks.csv", mime="text/csv")
     st.download_button("Download verification overlay (PNG)", verified['preview_png'], file_name=f"pump_page_{page}_efficiency_overlay.png", mime="image/png")
     st.download_button("Download verification report (JSON)", json.dumps(report,ensure_ascii=False,indent=2), file_name=f"pump_page_{page}_efficiency_report.json", mime="application/json")
     st.caption("All comparisons are preliminary. Neither a PASS nor a close difference establishes independent accuracy or the permitted operating range.")

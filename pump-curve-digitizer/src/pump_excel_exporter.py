@@ -63,7 +63,11 @@ def export_excel(data, verified=None, detection_png=None, operating=None):
         title = book.add_format({'bold': True, 'font_size': 18, 'font_color': '#16445C'})
         # The number format controls displayed decimals only, not underlying stored numerical
         # precision.
-        num = book.add_format({'num_format': '0.000000'})
+        num = book.add_format({'num_format': '0.00'})
+        tiny_num = book.add_format({'num_format': '0.00E+00'})
+        def visible_format(value):
+            # Excel keeps the exact stored number; only its appearance changes.
+            return tiny_num if value != 0 and abs(value) < 0.01 else num
         wrapped = book.add_format({'text_wrap': True, 'valign': 'top'})
         note = book.add_format({'font_color': '#79501A', 'text_wrap': True, 'valign': 'top'})
         overview = book.add_worksheet('Overview')
@@ -99,7 +103,7 @@ def export_excel(data, verified=None, detection_png=None, operating=None):
                             ('Near Qmin — review', op_report['qmin_boundary_review'])])
         for row, (key, value) in enumerate(entries, 3):
             overview.write(row, 0, key)
-            overview.write(row, 1, value, num if isinstance(value, float) else wrapped)
+            overview.write(row, 1, value, visible_format(value) if isinstance(value, float) else wrapped)
         start = 4 + len(entries)
         overview.merge_range(start, 0, start, 1, 'Limitations and interpretation', header)
         # Preserve numerical extraction warnings and include operating-point warnings when
@@ -150,7 +154,7 @@ def export_excel(data, verified=None, detection_png=None, operating=None):
                     if isinstance(val, float):
                         if not math.isfinite(val):
                             raise ValueError(f'Nonfinite value in {name}.{key}')
-                        ws.write_number(i, j, val, num)
+                        ws.write_number(i, j, val, visible_format(val))
                     else:
                         ws.write(i, j, val)
                 if any(isinstance(v, str) and '\n' in v for v in row.values()):

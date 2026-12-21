@@ -1,6 +1,6 @@
 # SMART-KS Cooling Component Data Digitizer
 
-**User guide | Version 3 — reviewed vector and raster workflows**
+**User guide | Final documented prototype — 18 December 2026**
 
 Convert manufacturer characteristic diagrams into numerical tables for cooling-system research and digital-twin development. This is a research prototype: extracted values are graphical estimates, not certified manufacturer measurements. For code and maintenance see [README_DEVELOPER.md](README_DEVELOPER.md).
 
@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt -r requirements-ui.txt
 python -m streamlit run app.py
 ```
 
-Open the local address shown in the terminal, normally `http://localhost:8501`. Alternatively, double-click `Launch_SMART_KS.bat` after installing dependencies. Stop the server with Ctrl+C. No cloud service or API key is required. Use the same Python interpreter for installation and launch. Python 3.14 was used for the previous local regression; dependency compatibility may vary by platform.
+Open the local address shown in the terminal, normally `http://localhost:8501`. Alternatively, double-click `Launch_SMART_KS.bat` after installing dependencies. Stop the server with Ctrl+C. No cloud service or API key is required. Use the same Python interpreter for installation and launch. The final automated regression was verified on Python 3.13.5; earlier local development also used Python 3.14. Dependency compatibility may vary by platform.
 
 ## 2. Choose the correct workflow
 
@@ -26,7 +26,7 @@ The dashboard offers Pumps, Chillers, Cooling Towers, Dry Coolers, CDUs, Heat Ex
 | Reviewed raster diagram — continuous | Embedded image with distinct solid-colour curves and regular linear/log axes | Image, pixel coordinates, colours, units |
 | Reviewed raster diagram — discrete | Embedded image with explicitly labelled, irregularly spaced x values | Label positions, expected points and colours |
 
-Vector means the PDF stores drawing geometry. Raster means it stores pixels, like a screenshot. A sharp-looking chart can still be raster. A selection/overview chart is not an individual pump characteristic. If detection fails, inspect the source instead of forcing the automatic route. Scanned full pages, arbitrary overlapping/dashed traces and automatic OCR are not generally supported.
+The reference PDFs in the examples are local project inputs. Because `input/` is ignored by `.gitignore`, a fresh GitLab clone may not include them. Obtain the permitted original manufacturer PDFs through the project and place them in `input/` before following the reference exercises. Vector means the PDF stores drawing geometry. Raster means it stores pixels, like a screenshot. A sharp-looking chart can still be raster. A selection/overview chart is not an individual pump characteristic. If detection fails, inspect the source instead of forcing the automatic route. Scanned full pages, arbitrary overlapping/dashed traces and automatic OCR are not generally supported.
 
 ## 3. Automatic KSB pump workflow
 
@@ -43,7 +43,7 @@ Vector means the PDF stores drawing geometry. Raster means it stores pixels, lik
 
 1. Choose a component → **Reviewed XY diagram**. Upload PDF and select page.
 2. Choose a detected grid or Manual chart bounds. Bounds are left, top, right, bottom in PDF points; origin is top-left. Review the chart preview.
-3. Choose each axis scale independently (`linear` or `log10`) and printed labels. Review suggested tick pairs or edit them, one `coordinate, printed value` per line. Use at least three distinct ticks per axis. X increases rightward; Y increases upward in physical values but downward in PDF coordinates. Log ticks must be positive.
+3. Choose each axis scale independently (`linear` or `log10`) and printed labels. Review suggested tick pairs or edit them, one `coordinate, printed value` per line. The extractor accepts two distinct ticks per axis, but use three or more whenever possible: two determine a line without independently checking its fit. X increases rightward; Y increases upward in physical values but downward in PDF coordinates. Log ticks must be positive.
 4. Set minimum line segments (start with 2), inspect numbered path preview and select only the characteristic curves. Path IDs are internal PDF drawing indices, not impeller diameters. Avoid grids, axes and legend strokes.
 5. Set samples per curve (2–1000) and overlay markers (2–200). In **Optional curve labels, units and held-out calibration checks**, assign readable curve names, select explicit output units or As printed, and optionally enter separate ticks not used in fitting. Default check tolerance is 1 PDF point. A failed check blocks extraction; omitted checks are disclosed.
 6. Confirm the review and click **Digitise reviewed curves**. Inspect the overlay, then download the CSV ZIP and consolidated Excel workbook.
@@ -115,9 +115,11 @@ For example, flow in lpm → m3/s uses factor 1/60000; bar → Pa uses 100000; k
 | Source Context / Metadata | Units, source identity, configuration and assumptions |
 | Evidence | Original chart/overlays as available |
 
-The automatic pump workbook has its own specialised tables. Generic workbooks contain static values, not recalculated engineering formulas. CSV ZIPs retain full numerical precision and evidence; Excel may round to about 15 significant digits. Read `x_source_value`/`y_source_value` for original calibrated values where present and `x_value`/`y_value` with the corresponding output unit columns. Do not assume SI or printed units without checking metadata.
+The automatic pump workbook has its own specialised tables. Generic workbooks contain static values, not recalculated engineering formulas. **New application CSV downloads use TAB-separated columns, not commas**, even where historical ZIP filenames still end in `.csv`. For Python, read with `csv.DictReader(file, delimiter="\t")`; the file is UTF-8 with a BOM for Excel. **Numbers are shown with two decimal places.** Values smaller than 0.01 are written in scientific notation with two mantissa decimals (for example, `0.00375` becomes `3.75E-03`) so SI flow values do not become zero. Integers, text, IDs and JSON metadata are not rounded. These text exports are rounded presentation copies, **not full-precision numerical archives**. Excel also displays two decimals (scientific notation for tiny nonzero values) while storing the underlying numeric values at its usual precision. Read `x_source_value`/`y_source_value` for original calibrated values where present and `x_value`/`y_value` with the corresponding output unit columns. Do not assume SI or printed units without checking metadata. For engineering calculations, prefer the underlying Excel numeric values and re-verify against the source diagram.
 
 Before using data in a digital twin: compare overlay against the original, inspect calibration and review flags, independently read representative points including endpoints and interior positions, record discrepancies and operating conditions, and confirm units. Passing software tests or held-out ticks does not establish engineering accuracy. Keep the original PDF and evidence alongside the exported data subject to source permissions.
+
+The **vector path-candidate table** has an explicit **Download path candidates (tab-separated, 2 decimals)** button. Use it instead of Streamlit's built-in dataframe CSV menu, which may still export comma-separated raw values.
 
 ## 7. Troubleshooting
 
