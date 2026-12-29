@@ -1,0 +1,13 @@
+SMART-KS Step 29: Restart-persistent component/manufacturer dropdowns
+Date: 21 December 2026
+Source: Step 28 workflow-first UI plus local JSON catalogue and UI tests.
+
+Command: python -m unittest discover -s tests -v
+Result: Ran 80 tests in 32.182s — OK (no failures or errors)
+
+New tests: 11 in tests/test_catalog_persistence.py.
+Features: local data/ui_catalog.json (created on first Save), built-ins retained, duplicate protection, stable custom IDs, atomic save, corrupted-data guard, default fallback, KSB guard.
+Git: data/ui_catalog.json is ignored; user data is not shipped with this patch.
+No extraction backends or numeric algorithms changed.
+
+Note: Streamlit browser save/restart smoke test remains to be performed on the user's laptop; unit tests use mocked routing and temporary files.

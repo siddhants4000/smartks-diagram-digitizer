@@ -1,0 +1,25 @@
+SMART-KS Step 28 - Workflow-first UI branch
+Date: 21 December 2026
+
+Changed files:
+- app.py: Method-first dashboard; component/manufacturer dropdowns.
+- ui_catalog.py: Pure workflow catalogue; validation; fixed Pumps/KSB guard.
+- diagram_workspace.py: User-selected UI context attached to export metadata and request identity.
+- raster_workspace.py: Continuous/discrete starting mode; same context safeguards.
+- README.md and README_DEVELOPER.md: Match the new UI while preserving previous guidance.
+- tests/test_ui_catalog.py and tests/test_workflow_home.py: New regression coverage.
+
+Command:
+python -m unittest discover -s tests -v
+
+Environment: Python 3.13.5
+Result: 69 tests passed; no failures or errors; 30.513 seconds.
+The 10 additional UI tests use mocked Streamlit routing. Real interactive
+browser behaviour still needs verification on the user's own machine.
+The reference PDF files were available for the test run; extraction algorithms
+were not modified. The optional JSON-based persistence of new catalogue names
+was intentionally deferred to a later step.
+
+User-selected component/manufacturer labels are stored under
+metadata.ui_selection in generic vector/raster outputs. These labels are
+not verified by the PDF and do not alter engineering values.

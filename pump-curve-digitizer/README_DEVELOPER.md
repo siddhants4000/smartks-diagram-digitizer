@@ -1,13 +1,16 @@
 # SMART-KS Cooling Component Data Digitizer — Developer guide
 
-**Final documented prototype | Architecture, maintenance and validation | 18 December 2026**
+**Workflow-first UI and local dropdown persistence | Architecture, maintenance and validation | 21 December 2026**
 
-This guide describes the supplied source snapshot through Step 25, with final Step 26 regression and numerical verification results. For installation and UI walkthroughs see [README.md](README.md). The aim is to digitise manufacturer characteristic diagrams without duplicating generic mathematics for every cooling component. The code is a research prototype, not an engineering certification tool.
+This guide describes the workflow-first UI branch built on the Step 27 export-format baseline, including the final Step 26 numerical verification results. For installation and UI walkthroughs see [README.md](README.md). The aim is to digitise manufacturer characteristic diagrams without duplicating generic mathematics for every cooling component. The code is a research prototype, not an engineering certification tool.
 
 ## 1. Repository and execution
 
 ```text
-app.py                         Dashboard and workflow routing
+app.py                         Workflow-first dashboard, context dropdowns and routing
+ui_catalog.py                  Pure workflow/component/manufacturer catalogue and guards
+ui_catalog_store.py            Local JSON persistence and safe option merging
+data/ui_catalog.json           Machine-local saved custom names (Git-ignored; created on first save)
 pump_workspace.py              Active automatic KSB UI
 diagram_workspace.py           Active reviewed vector UI
 raster_workspace.py            Active reviewed raster UI
@@ -26,11 +29,31 @@ Run from root with `python -m pip install -r requirements.txt -r requirements-ui
 
 **Duplicate files:** the supplied archive contains `src/pump_workspace.py`, `src/excel.py` and `src/vector_review.py` in addition to the active root workspace and `src/diagrams/` modules. Current root UI imports the latter active paths. Do not edit the duplicate copies expecting the UI to change. They are retained in this documentation-only update; audit other callers before deleting them.
 
+### Persistent dropdown catalogue (Step 29)
+
+Only new **component and manufacturer names** are stored; the extraction methods remain fixed and the automatic KSB adapter still enforces Pumps/KSB. `ui_catalog_store.py` reads and writes `<project root>/data/ui_catalog.json` in UTF-8. Missing file means an empty custom catalogue; the first successful Save action creates the directory and file. The file is Git-ignored so a GitLab clone does **not** automatically inherit a person's local choices. To move settings between computers, copy this JSON file explicitly. This is local application storage, not ChatGPT memory or digital-twin data.
+
+Schema v1 example (illustrative, not shipped as user data):
+
+```json
+{
+  "schema_version": 1,
+  "components": [{"id": "custom_rear_door", "name": "Rear Door"}],
+  "manufacturers": [{"id": "custom_example_cooling", "name": "Example Cooling"}]
+}
+```
+
+`load_custom_catalog()` validates the schema, prevents duplicate IDs/names and refuses corrupt files rather than discarding them. If loading fails, `app.py` retains built-in options so the normal extraction workflows remain usable; saves still refuse to overwrite a corrupt file. `add_catalog_entry()` normalizes names, checks built-in choices, handles slug collisions and atomically replaces the JSON file using a same-directory temporary file and `os.replace()`. `catalog_options()` merges stored names into the original dropdowns, retaining **Other** at the bottom. The save buttons use Streamlit callbacks, which run before the next widget render, so a newly saved option can safely become the selected choice. Failed writes show a warning and do not claim a save. Changing context remains part of the existing vector/raster request identity, invalidating stale exports.
+
+**Scope and maintenance:** The local JSON file is for a single local Streamlit installation. It is not safe for multiple simultaneous writers on a shared/network folder (atomic replacement avoids partial files but not competing updates); use a database and transaction/locking policy if multi-user storage becomes necessary. Do not add manufacturer-specific extraction privileges based only on names typed into the dropdown. Preserve the stored IDs if extending the schema. Back up `data/ui_catalog.json` before manual edits or schema migrations. Tests use temporary directories and do not touch the user's live file.
+
 ## 2. Architecture and ownership
+
+**Workflow-first UI routing:** `app.py` shows four method cards: Automatic KSB, reviewed vector XY, continuous raster and discrete raster. On selection it collects review-context labels using the pure `ui_catalog.resolve_context()` rules, then calls the existing root-level pump/vector/raster workspaces. Raster cards set the initial internal mode without removing the original radio control. User context is kept under `metadata.ui_selection` and is bound into the UI request identity, so a manufacturer/component change cannot reuse a stale result. The presets and extraction algorithms remain source-based. Custom choices are persisted to the local JSON file by `ui_catalog_store.py` and merged into dropdowns on each rerun; this does not change PDF-derived source facts.
 
 ```mermaid
 flowchart TD
- A[app.py: component and workflow] --> B[diagram_workspace.py]
+ A[app.py: workflow-first router] --> B[diagram_workspace.py]
  A --> C[raster_workspace.py]
  A --> D[pump_workspace.py]
  B --> E[xy.py: vector geometry]
@@ -49,7 +72,7 @@ flowchart TD
  I --> M[Specialised pump exports]
 ```
 
-The UI owns inputs, review confirmations, previews and download state; backends own numerical transformations. Component navigation is context, not an algorithm selector. Source representation and axis structure determine extraction strategy. Keep engineering formulas in specialised adapters. Do not merge raster and vector recognition merely because both ultimately produce XY values.
+The UI owns inputs, review confirmations, previews and download state; backends own numerical transformations. The dashboard selects the extraction **workflow first**, then review context. Component and manufacturer selectors are context, not an algorithm selector. Source representation and axis structure determine extraction strategy. Keep engineering formulas in specialised adapters. Do not merge raster and vector recognition merely because both ultimately produce XY values.
 
 ## 3. Shared modules and data flow
 
@@ -103,7 +126,7 @@ Efficiency = rho*g*Q*H/Pshaft, using m3/s and W; percentage output multiplies by
 
 | Parameter | Owner / class | Guidance |
 |---|---|---|
-| Component ID | app.py / context | No duplicate extraction engine per component |
+| Component/manufacturer names | ui_catalog.py / app.py | JSON-persisted custom entries in ui_catalog_store.py; user selection recorded separately from verified PDF metadata |
 | Source hash, page, image dimensions | provenance / raster_workflow | Never silently rebind presets |
 | Image area threshold (5%) | content / detection | Candidate filter only |
 | Bounds, labels, ticks | reviewed diagram configuration | Source-specific, coordinate system explicit |
@@ -126,7 +149,7 @@ Vector conversion registry supports identity/as-printed and explicit factors/off
 
 The JSON examples are executable reference configurations, not generic defaults. See [examples/](examples/). Continuous uses separate calibration and curve objects; discrete uses one object. `bounds_px` is left/top/right/bottom; axis tick pairs are coordinate then physical value. `source_sha256`, `pdf_page`, `image_id`, `width_px`, `height_px` identify the native image. Axis keys: `source_label`, `unit`, `scale`, `fit_ticks`, `check_ticks`; discrete x uses `label_positions`. Curves contain `label`, `rgb`, `tolerance`; discrete also requires `expected_x_values` and may carry `parameters`. Units map x/y to `source_unit`, `output_unit`, `factor`. `source_context` stores reviewed conditions. Consult actual example files for exact syntax. Raster calibration tolerance is fixed in the current backend, not a configurable JSON field.
 
-Generic vector result has raw/sampled/summary/metadata and overlay; continuous raster has raw/sampled/summary/metadata and prepared/calibration/curve evidence; discrete has points/summary/metadata and prepared/curve evidence. `x_value`/`y_value` represent selected output units when converted; source fields preserve original calibrated values. Legacy vector as-printed results remain valid. Read unit metadata, not assumptions. Excel copies values into numeric cells, retains review flags and metadata, embeds evidence and does not recompute. Application CSV downloads (including ZIP members named `.csv` for backwards-compatible filenames) now use `delimiter="\t"` and `format_export_number()` from `src/diagrams/export.py`. Human-readable floating values have two decimals; tiny nonzero SI values use two-decimal scientific notation. This is a presentation format and **is lossy**. Source numeric objects and extraction results remain unrounded; workbook numeric cells keep their stored precision and only display two decimals (scientific for tiny numbers). JSON metadata is not rounded. Historical standalone pilot scripts outside the shared application exporter retain their existing CSV conventions. Streamlit's built-in dataframe menu also retains its own CSV convention; the reviewed vector candidate table has an explicit TSV download. Generic Excel sheet layout is documented in the user guide. Keep specialised pump schema separate. Do not silently change field semantics; document migration and test consumers.
+Generic vector result has raw/sampled/summary/metadata and overlay; continuous raster has raw/sampled/summary/metadata and prepared/calibration/curve evidence; discrete has points/summary/metadata and prepared/curve evidence. `x_value`/`y_value` represent selected output units when converted; source fields preserve original calibrated values. Legacy vector as-printed results remain valid. Read unit metadata, not assumptions. Reviewed vector/raster results add `metadata.ui_selection` with the selected workflow, component and manufacturer. This is **user-entered context**, not source-derived verification; a change to the context invalidates the displayed result until re-confirmed and re-extracted. Excel copies values into numeric cells, retains review flags and metadata, embeds evidence and does not recompute. Application CSV downloads (including ZIP members named `.csv` for backwards-compatible filenames) now use `delimiter="\t"` and `format_export_number()` from `src/diagrams/export.py`. Human-readable floating values have two decimals; tiny nonzero SI values use two-decimal scientific notation. This is a presentation format and **is lossy**. Source numeric objects and extraction results remain unrounded; workbook numeric cells keep their stored precision and only display two decimals (scientific for tiny numbers). JSON metadata is not rounded. Historical standalone pilot scripts outside the shared application exporter retain their existing CSV conventions. Streamlit's built-in dataframe menu also retains its own CSV convention; the reviewed vector candidate table has an explicit TSV download. Generic Excel sheet layout is documented in the user guide. Keep specialised pump schema separate. Do not silently change field semantics; document migration and test consumers.
 
 **Migration note:** existing code that consumes application-generated CSV ZIP members must set `delimiter="\t"` when reading. Comma-separated files created by earlier versions and the historical standalone scripts are unchanged. Keep two-decimal exports out of iterative numerical calculations; use internal floats or the Excel workbook and preserve original source metadata for reproducibility.
 
@@ -150,13 +173,13 @@ Reference SHA-256 (verified against supplied archive):
 
 ## 8. Validation evidence and limitations
 
-**Step 27 export-format regression (18 December 2026):** **59/59 automated tests passed** after the tab-separated/two-decimal export changes, including four new formatting tests and all 55 pre-existing tests. See `STEP27_TEST_RESULTS.txt` in the delivered update package (the test log is not necessarily tracked in GitLab). This verifies the Python backends on the included reference PDFs, not browser toolbar behaviour; Streamlit's own dataframe CSV menu is outside the application's formatting control.
+**Step 29 local dropdown persistence verification (21 December 2026):** **80/80 automated tests passed** in **32.182 seconds** in the development container. The additional 11 tests verify save/reload across fresh sessions, reuse of stored component/manufacturer dropdown choices, duplicate protection, stable IDs including slug collisions, damaged-file protection with working built-in fallbacks, and fixed KSB routing. The prior 69-test baseline and all existing extraction/format tests passed. Interactive browser save/restart behaviour should still be checked in the local Streamlit app before merging. Extraction algorithms remain unchanged.
 
-
-**Step 27 export-format regression (18 December 2026):** **59/59 automated tests passed** after the tab-separated/two-decimal export changes, including four new formatting tests and all 55 pre-existing tests. See `STEP27_TEST_RESULTS.txt` in the delivered update package (the test log is not necessarily tracked in GitLab). This verifies the Python backends on the included reference PDFs, not browser toolbar behaviour; Streamlit's own dataframe CSV menu is outside the application's formatting control.
-
+**Workflow-first UI verification (21 December 2026):** **69/69 automated tests passed** in 30.513 seconds in the development container. Ten new tests cover catalogue validation, workflow-first homepage routing, method-specific raster defaults and restricted KSB routing. All earlier extraction/export tests passed with the bundled reference PDFs. The new browser UI was **not visually tested in Streamlit** here; run the local Streamlit smoke test before merging this branch. No numerical extraction code was intentionally modified.
 
 **Step 27 export-format regression (18 December 2026):** **59/59 automated tests passed** after the tab-separated/two-decimal export changes, including four new formatting tests and all 55 pre-existing tests. See `STEP27_TEST_RESULTS.txt` in the delivered update package (the test log is not necessarily tracked in GitLab). This verifies the Python backends on the included reference PDFs, not browser toolbar behaviour; Streamlit's own dataframe CSV menu is outside the application's formatting control.
+
+
 
 
 **Final Step 26 verification (18 December 2026):** All **55/55 automated tests passed** in **37.333 seconds** on Python **3.13.5**, with no reported errors, failures or skips, against `SMARTKS_Step26_Documented_Project.zip`. This supersedes the earlier 51-test baseline. All main source modules also compiled successfully. The test run verified the source snapshot; the GitLab remote and browser-based Streamlit UI were **not** independently exercised by this run. Local UI smoke testing is still recommended before handover.
@@ -203,7 +226,7 @@ The catalogue audit records one row per page, including failures and reasons. It
 4. Keep UI confirmation tied to effective inputs. Do not expose stale downloads after changes or failures. Test browser workflow and workbook readability locally.
 5. Update these two guides and development/test evidence. Review `git diff` and `git status` before committing. `.gitignore` excludes local input/output data, virtual environment and bytecode. Do not force-add manufacturer PDFs or generated evidence without permission.
 
-Future work: OCR/legend recognition, click-based calibration, overlapping/dashed/monochrome traces, full-page scanned charts, broader manufacturer validation, consistent shared unit registry, independent NPSH calibration and digital-twin ingestion contract. Prioritise measured evidence over broad automatic-recognition claims.
+Future work: optional multi-user catalogue storage and editing/deleting saved entries, OCR/legend recognition, click-based calibration, overlapping/dashed/monochrome traces, full-page scanned charts, broader manufacturer validation, consistent shared unit registry, independent NPSH calibration and digital-twin ingestion contract. Prioritise measured evidence over broad automatic-recognition claims.
 
 ## 10. Source function index
 
@@ -213,10 +236,28 @@ The following index is generated from the actual Python source in the supplied s
 
 | Function | Purpose |
 |---|---|
-| [`navigate()`](app.py#L93) | Change the displayed page when a navigation button is clicked. |
-| [`show_sidebar()`](app.py#L107) | Display persistent navigation on the left of every page. |
-| [`show_home()`](app.py#L129) | Display the eight component cards and explain the application's scope. |
-| [`show_component()`](app.py#L163) | Display a selected component's workspace. |
+| [`navigate()`](app.py#L38) | Select the active extraction method (or homepage), rejecting unknown IDs. |
+| [`show_sidebar()`](app.py#L45) | Show the four extraction methods in sidebar navigation. |
+| [`show_home()`](app.py#L67) | Display the four extraction methods directly on the homepage. |
+| [`save_custom_choice()`](app.py#L98) | Button callback that saves a new name before the next Streamlit rerun. |
+| [`show_review_context()`](app.py#L122) | Collect component/manufacturer selections; enforce fixed KSB context. |
+| [`show_workflow()`](app.py#L194) | Connect the chosen method to an unchanged extraction workspace. |
+
+### `ui_catalog.py`
+
+| Function | Purpose |
+|---|---|
+| [`_custom_label()`](ui_catalog.py#L62) | Validate a reviewed custom label. |
+| [`_slug()`](ui_catalog.py#L72) | Normalize a custom component name into a safe internal ID. |
+| [`resolve_context()`](ui_catalog.py#L80) | Return validated UI context; lock Automatic KSB to Pumps/KSB. |
+
+### `ui_catalog_store.py`
+
+| Function | Purpose |
+|---|---|
+| [`load_custom_catalog()`](ui_catalog_store.py#L67) | Read and validate local saved names; accept a missing file. |
+| [`catalog_options()`](ui_catalog_store.py#L81) | Merge built-in and user-added dropdown names. |
+| [`add_catalog_entry()`](ui_catalog_store.py#L93) | Validate and atomically persist a new choice; return its stable ID. |
 
 ### `audit_catalogue.py`
 

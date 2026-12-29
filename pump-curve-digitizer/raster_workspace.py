@@ -115,7 +115,7 @@ def display_result(result, key, page, image_id, component_id):
 
 
 
-def show_raster_workspace(component_id):
+def show_raster_workspace(component_id, initial_mode=None, review_context=None):
     """Render the complete reviewed raster workflow for any component category."""
     st.subheader('Reviewed raster diagram digitisation')
     st.info('For screenshot-based embedded charts. Choose the image and review its axis ticks, '
@@ -168,9 +168,13 @@ def show_raster_workspace(component_id):
     # Suggest the verified configuration when its exact identity matches.
     presets = {mode: matching_preset(meta, mode, EXAMPLES) for mode in (CONTINUOUS, DISCRETE)}
     modes = [CONTINUOUS, DISCRETE]
-    preferred = next((m for m in modes if presets[m] is not None), CONTINUOUS)
+    # Home-page Continuous/Discrete cards preselect the requested structure.
+    # Keep the original radio so a user can correct an initial choice. Separate
+    # widget keys prevent one card from inheriting the other card's selection.
+    preferred = initial_mode if initial_mode in modes else next((m for m in modes if presets[m] is not None), CONTINUOUS)
     mode = st.radio('Horizontal axis / curve structure', modes, index=modes.index(preferred),
-                    format_func=lambda m: 'Continuous curves (linear or logarithmic axes)' if m==CONTINUOUS else 'Discrete labelled x positions (irregular axis)', key=key+'_mode')
+                    format_func=lambda m: 'Continuous curves (linear or logarithmic axes)' if m==CONTINUOUS else 'Discrete labelled x positions (irregular axis)',
+                    key=key+'_mode_'+(initial_mode if initial_mode in modes else 'auto'))
     key += '_'+mode
     preset = presets[mode]
     choices = ['Reviewed example for this exact image', 'New reviewed configuration'] if preset else ['New reviewed configuration']
@@ -200,6 +204,11 @@ def show_raster_workspace(component_id):
         st.caption('Discrete mode exports only explicitly labelled x-axis positions; sample and marker settings do not apply.')
     try:
         request = request_fingerprint(meta, mode, config, upload.name, points, markers)
+        # Include user-selected context in identity to invalidate stale results.
+        context = dict(review_context or {})
+        request += "_" + hashlib.sha256(
+            json.dumps(context, sort_keys=True).encode("utf-8")
+        ).hexdigest()[:12]
     except (ValueError, TypeError) as exc:
         st.error(f'Invalid configuration: {exc}')
         return
@@ -224,6 +233,9 @@ def show_raster_workspace(component_id):
         try:
             with st.spinner('Applying reviewed calibration and extracting curve pixels…'):
                 result = run_reviewed_raster(pdf, upload.name, meta, mode, config, points, markers)
+            if context:
+                # Do not overwrite manufacturer/source context extracted from the PDF.
+                result["metadata"]["ui_selection"] = context
             st.session_state[key+'_result']=(request,result)
         except Exception as exc:
             st.error(f'Extraction stopped: {exc}')

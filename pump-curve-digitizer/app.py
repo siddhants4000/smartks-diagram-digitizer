@@ -1,26 +1,27 @@
-# SMART-KS | Commented source for non-programmer review
-# Diagram-based refactor: component navigation with shared XY workflow.
+"""SMART-KS cooling component digitizer — workflow-first Streamlit dashboard.
 
-"""SMART-KS cooling component data digitizer — main dashboard.
+The first screen chooses the extraction method rather than equipment category.
+The next screen collects component/manufacturer review context and calls the
+same existing, tested extraction workspaces as the previous application.
 
-This file is the entry point of the application. It allows the user to choose
-one of eight cooling components and navigate to that component's page.
+No extraction mathematics lives here. Custom component/manufacturer names are
+saved in a local, Git-ignored JSON catalogue for reuse after app restarts.
 
-The Pumps workspace retains its automatic Etanorm adapter. All component
-workspaces can use shared reviewed vector and raster diagram workflows.
-
-Run from the project root with: python -m streamlit run app.py
+Launch from the project root: python -m streamlit run app.py
 """
 
 import streamlit as st
-# The dashboard imports the root-level pump_workspace.py (not src/pump_workspace.py). That
-# module owns the actual Pumps UI; extraction calculations live in src/pump_*.py.
+
+# These are the existing, working extraction interfaces. Their numerical
+# backends have not been changed by the workflow-first redesign.
 from pump_workspace import show_pump_workspace
 from diagram_workspace import show_diagram_workspace
 from raster_workspace import show_raster_workspace
+from ui_catalog import COMPONENTS, MANUFACTURERS, WORKFLOWS, resolve_context
+from ui_catalog_store import (
+    CatalogError, add_catalog_entry, catalog_options, load_custom_catalog,
+)
 
-# STEP 1 — Configure the browser window before displaying any page content.
-# A wide layout gives the eight equipment cards enough space on a desktop.
 st.set_page_config(
     page_title="SMART-KS | Cooling Component Data Digitizer",
     page_icon="📊",
@@ -28,173 +29,196 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# STEP 2 — Define the available component categories in one place.
-# Each entry has a stable ID (used internally), a display name, a short
-# explanation and a development status. These are menu labels, not values
-# extracted from a manufacturer's PDF. Adding a component here adds a card
-# to the home page automatically; it does not implement an extraction engine.
-# Component registry: each entry has a stable internal identifier and descriptive display text.
-# These are application navigation categories, not manufacturer data extracted from a PDF.
-COMPONENTS = {
-    "pumps": {
-        "name": "Pumps", "symbol": "◉",
-        "description": "Head, shaft power, efficiency and NPSH characteristics.",
-        "status": "Automatic Etanorm + reviewed vector/raster",
-    },
-    "chillers": {
-        "name": "Chillers", "symbol": "❄",
-        "description": "Cooling capacity, power consumption and COP.",
-        "status": "Reviewed vector/raster · adapter planned",
-    },
-    "cooling_towers": {
-        "name": "Cooling Towers", "symbol": "▥",
-        "description": "Heat rejection, water flow and temperature performance.",
-        "status": "Reviewed vector/raster · adapter planned",
-    },
-    "dry_coolers": {
-        "name": "Dry Coolers", "symbol": "✳",
-        "description": "Thermal performance, airflow and fan power.",
-        "status": "Reviewed vector/raster · adapter planned",
-    },
-    "cdus": {
-        "name": "CDUs", "symbol": "▤",
-        "description": "Coolant distribution, flow, pressure and thermal capacity.",
-        "status": "Reviewed vector/raster · adapter planned",
-    },
-    "heat_exchangers": {
-        "name": "Heat Exchangers", "symbol": "⇄",
-        "description": "Heat transfer, temperatures and pressure drop.",
-        "status": "Reviewed vector/raster · adapter planned",
-    },
-    "crah": {
-        "name": "CRAH", "symbol": "≋",
-        "description": "Chilled-water air cooling performance and airflow.",
-        "status": "Reviewed vector/raster · adapter planned",
-    },
-    "crac": {
-        "name": "CRAC", "symbol": "◈",
-        "description": "Refrigerant-based air cooling performance.",
-        "status": "Reviewed vector/raster · adapter planned",
-    },
-}
-
-# STEP 3 — Store the current page in session state.
-# Streamlit reruns this Python file whenever a user clicks a button. Session
-# state remembers the selected page between those reruns. A new browser
-# session starts at Home. There is no PDF processing in this navigation step.
-# Streamlit reruns the script after interactions. Session state remembers the currently selected
-# component instead of resetting the navigation each time.
-if "active_component" not in st.session_state:
-    st.session_state.active_component = "home"
+# A user-selected workflow survives Streamlit reruns within the same browser
+# session. It does not survive closing and reopening the application.
+if "active_workflow" not in st.session_state:
+    st.session_state.active_workflow = "home"
 
 
-# Input: component identifier or 'home'. Output: no value; update the current page in session
-# state. Reject unknown identifiers.
-def navigate(component_id: str) -> None:
-    """Change the displayed page when a navigation button is clicked.
-
-    component_id is either 'home' or one of the stable IDs in COMPONENTS.
-    Streamlit runs this callback before refreshing the page, so the next
-    render displays the selected component. Reject unknown page IDs.
-    """
-    if component_id != "home" and component_id not in COMPONENTS:
-        raise ValueError(f"Unknown component: {component_id}")
-    st.session_state.active_component = component_id
+def navigate(workflow_id: str) -> None:
+    """Move between the method chooser and the selected extraction workspace."""
+    if workflow_id != "home" and workflow_id not in WORKFLOWS:
+        raise ValueError(f"Unknown workflow: {workflow_id}")
+    st.session_state.active_workflow = workflow_id
 
 
-# No explicit inputs; draws the persistent sidebar using the component registry and current
-# session state. Buttons call navigate rather than performing extraction.
 def show_sidebar() -> None:
-    """Display persistent navigation on the left of every page."""
+    """Show extraction-method navigation rather than component navigation."""
     with st.sidebar:
         st.title("SMART-KS")
         st.caption("Cooling component data digitizer")
         st.divider()
-        st.button("Home", key="nav_home", on_click=navigate, args=("home",),
-                  use_container_width=True,
-                  type="primary" if st.session_state.active_component == "home" else "secondary")
-        st.caption("COMPONENTS")
-        # Generate a button for every component from the registry. Highlight only the currently
-        # selected component.
-        for component_id, component in COMPONENTS.items():
-            st.button(component["name"], key=f"nav_{component_id}",
-                      on_click=navigate, args=(component_id,), use_container_width=True,
-                      type="primary" if st.session_state.active_component == component_id else "secondary")
+        st.button(
+            "All extraction methods", key="nav_home",
+            on_click=navigate, args=("home",), use_container_width=True,
+            type="primary" if st.session_state.active_workflow == "home" else "secondary",
+        )
+        st.caption("EXTRACTION METHODS")
+        for workflow_id, workflow in WORKFLOWS.items():
+            st.button(
+                workflow["name"], key=f"nav_{workflow_id}",
+                on_click=navigate, args=(workflow_id,), use_container_width=True,
+                type="primary" if st.session_state.active_workflow == workflow_id else "secondary",
+            )
         st.divider()
-        st.caption("Version 3 · Vector and raster workflows")
+        st.caption("Workflow-first UI · research prototype")
 
 
-# No explicit inputs; draw the home dashboard and component cards. This page does not load or
-# digitise a PDF.
 def show_home() -> None:
-    """Display the eight component cards and explain the application's scope."""
+    """Make the extraction representation the first decision on the homepage."""
     st.caption("SMART-KS  /  DIGITAL TWIN  /  DATA EXTRACTION")
     st.title("Cooling Component Data Digitizer")
     st.write("Digitise technical data from manufacturer documents for data centre cooling research.")
     st.divider()
-    st.subheader("Select a cooling component")
-    st.caption("Choose a category to open its dedicated workspace.")
+    st.subheader("Choose an extraction method")
+    st.caption("First select the type of diagram. Choose the component and manufacturer on the next screen.")
 
-    # STEP 4 — Create a two-row grid of cards from the component registry.
-    # Four columns per row make a compact desktop dashboard. Each button
-    # calls navigate() with its own component ID. We assign unique keys so
-    # Streamlit can distinguish the sidebar and home-page buttons.
-    # Display equipment cards in rows of up to four, using the same registry so adding a
-    # component does not require a new card implementation.
-    entries = list(COMPONENTS.items())
-    for start in range(0, len(entries), 4):
-        columns = st.columns(4, gap="medium")
-        for column, (component_id, component) in zip(columns, entries[start:start + 4]):
+    items = list(WORKFLOWS.items())
+    for first in range(0, len(items), 2):
+        columns = st.columns(2, gap="medium")
+        for column, (workflow_id, workflow) in zip(columns, items[first:first + 2]):
             with column:
                 with st.container(border=True):
-                    st.markdown(f"### {component['symbol']}  {component['name']}")
-                    st.write(component["description"])
-                    st.caption(component["status"])
-                    st.button(f"Open {component['name']}", key=f"open_{component_id}",
-                              on_click=navigate, args=(component_id,),
-                              type="primary" if component_id == "pumps" else "secondary",
-                              use_container_width=True)
+                    st.markdown(f"### {workflow['symbol']}  {workflow['name']}")
+                    st.write(workflow["description"])
+                    st.caption(workflow["help"])
+                    st.button(
+                        f"Open {workflow['name']}", key=f"open_{workflow_id}",
+                        on_click=navigate, args=(workflow_id,),
+                        type="primary" if workflow_id == "vector_xy" else "secondary",
+                        use_container_width=True,
+                    )
+    st.info(
+        "Vector means selectable PDF drawing geometry; raster means an embedded image "
+        "or screenshot. Automatic KSB extraction supports only its reviewed pump layouts."
+    )
+    st.caption("Manufacturer data → Reviewed extraction → Verification → Digital twin")
 
-    st.info("Choose any component for reviewed vector or raster extraction. Pumps also has a tested automatic Etanorm adapter. Other automatic adapters are planned.")
-    st.caption("Manufacturer data → Structured datasets → Verification → Digital Twin")
 
+def save_custom_choice(field: str) -> None:
+    """Streamlit button callback: persist a name BEFORE selectboxes render.
 
-# Input: selected component identifier. Output: shared XY workspace or the automatic pump adapter.
-def show_component(component_id: str) -> None:
-    """Display a selected component's workspace.
-
-    All components can use the same reviewed vector or raster engine. Pumps additionally
-    offers the existing automatic Etanorm workflow.
+    Streamlit does not allow modifying a widget's session-state key after the
+    widget has been instantiated within a run. Button callbacks run first on
+    the next rerun, so selecting the newly stored option here is safe.
     """
-    component = COMPONENTS[component_id]
-    st.button("← Back to dashboard", key="back_home", on_click=navigate, args=("home",))
-    st.caption(f"SMART-KS  /  COMPONENTS  /  {component['name'].upper()}")
-    st.title(component["name"])
-    st.write(component["description"])
-    st.divider()
-
-    # Component selection sets context only. Route by diagram representation;
-    # axis scale and curve structure are configured within the chosen workflow.
-    modes = ["Reviewed XY diagram", "Reviewed raster diagram"]
-    if component_id == "pumps":
-        modes.insert(0, "Automatic KSB Etanorm")
-    mode = st.radio("Digitisation workflow", modes, horizontal=True,
-                    key=f"workflow_{component_id}")
-    if mode == "Automatic KSB Etanorm":
-        show_pump_workspace()
-    elif mode == "Reviewed raster diagram":
-        show_raster_workspace(component_id)
+    if field not in ("components", "manufacturers"):
+        raise ValueError(f"Unknown catalogue field: {field}")
+    is_component = field == "components"
+    name_key = "custom_component_name" if is_component else "custom_manufacturer_name"
+    select_key = "selected_component" if is_component else "selected_manufacturer"
+    try:
+        saved_id = add_catalog_entry(field, st.session_state.get(name_key, ""))
+    except CatalogError as exc:
+        st.session_state["catalog_feedback"] = ("error", str(exc))
     else:
-        show_diagram_workspace(component_id)
+        st.session_state[select_key] = saved_id
+        st.session_state[name_key] = ""
+        st.session_state["catalog_feedback"] = (
+            "success", "Saved to this computer. The new choice is now selected."
+        )
 
 
-# STEP 5 — Display exactly one page based on the user's current selection.
-# All navigation goes through the same dispatcher. Adding a functional
-# component page later only requires connecting it here; the home page does
-# not need to be redesigned.
+def show_review_context(workflow_id: str) -> dict | None:
+    """Collect diagram context using built-in and restart-persistent choices.
+
+    Automatic KSB is fixed to Pumps/KSB. Generic workflows accept saved
+    custom labels as review context, not as manufacturer-approved source facts.
+    """
+    st.subheader("Diagram context")
+    if workflow_id == "automatic_ksb":
+        cols = st.columns(2, gap="medium")
+        with cols[0]:
+            st.selectbox("Component", ["pumps"], format_func=COMPONENTS.get,
+                         key="auto_component", disabled=True)
+        with cols[1]:
+            st.selectbox("Manufacturer", ["ksb"], format_func=MANUFACTURERS.get,
+                         key="auto_manufacturer", disabled=True)
+        st.caption("The automatic adapter is designed for supported KSB Etanorm pump charts only.")
+        return resolve_context(workflow_id)
+
+    try:
+        stored = load_custom_catalog()
+    except CatalogError as exc:
+        st.error(f"Saved names unavailable: {exc}")
+        st.caption("Built-in choices still work. Back up and repair data/ui_catalog.json; saving cannot overwrite a damaged file.")
+        stored = {"schema_version": 1, "components": [], "manufacturers": []}
+    components = catalog_options("components", stored)
+    manufacturers = catalog_options("manufacturers", stored)
+
+    feedback = st.session_state.pop("catalog_feedback", None)
+    if feedback is not None:
+        message_type, message = feedback
+        if message_type == "success":
+            st.success(message)
+        else:
+            st.warning(message)
+
+    cols = st.columns(2, gap="medium")
+    with cols[0]:
+        component_id = st.selectbox(
+            "Component", list(components), format_func=components.get,
+            key="selected_component",
+        )
+        if component_id == "other":
+            st.text_input("New component name", key="custom_component_name")
+            st.button("Save component for future sessions", key="save_custom_component",
+                      on_click=save_custom_choice, args=("components",))
+    with cols[1]:
+        manufacturer_id = st.selectbox(
+            "Manufacturer", list(manufacturers), format_func=manufacturers.get,
+            key="selected_manufacturer",
+        )
+        if manufacturer_id == "other":
+            st.text_input("New manufacturer name", key="custom_manufacturer_name")
+            st.button("Save manufacturer for future sessions", key="save_custom_manufacturer",
+                      on_click=save_custom_choice, args=("manufacturers",))
+    try:
+        context = resolve_context(
+            workflow_id, component_id, manufacturer_id,
+            st.session_state.get("custom_component_name", "") if component_id == "other" else "",
+            st.session_state.get("custom_manufacturer_name", "") if manufacturer_id == "other" else "",
+            components=components, manufacturers=manufacturers,
+        )
+    except ValueError as exc:
+        st.warning(str(exc))
+        return None
+    st.caption(
+        "Component/manufacturer are user-selected context, not verified PDF facts. "
+        "Use Other → Save to keep a new name after restarting the app. "
+        "Saved names live locally in data/ui_catalog.json (not in GitLab)."
+    )
+    return context
+
+
+def show_workflow(workflow_id: str) -> None:
+    """Route to existing backends, passing only non-numerical review context."""
+    workflow = WORKFLOWS[workflow_id]
+    st.button("← All extraction methods", key="back_home", on_click=navigate, args=("home",))
+    st.caption(f"SMART-KS  /  EXTRACTION METHODS  /  {workflow['name'].upper()}")
+    st.title(workflow["name"])
+    st.write(workflow["description"])
+    st.divider()
+    context = show_review_context(workflow_id)
+    if context is None:
+        return
+    st.divider()
+    component_id = context["component_id"]
+    if workflow_id == "automatic_ksb":
+        show_pump_workspace()
+    elif workflow_id == "vector_xy":
+        show_diagram_workspace(component_id, review_context=context)
+    elif workflow_id == "raster_continuous":
+        show_raster_workspace(component_id, initial_mode="continuous", review_context=context)
+    elif workflow_id == "raster_discrete":
+        show_raster_workspace(component_id, initial_mode="discrete", review_context=context)
+
+
+# Streamlit executes this script top to bottom on every interaction. Render
+# exactly one page; do not run the extraction backend until its own review is
+# confirmed using the existing workflow controls.
 show_sidebar()
-# Main render dispatch: show Home or the selected component based on session state.
-if st.session_state.active_component == "home":
+if st.session_state.active_workflow == "home":
     show_home()
 else:
-    show_component(st.session_state.active_component)
+    show_workflow(st.session_state.active_workflow)

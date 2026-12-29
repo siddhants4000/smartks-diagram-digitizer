@@ -33,7 +33,7 @@ def format_ticks(ticks):
     return '\n'.join(f'{x:.6f}, {y:g}' for x,y in ticks)
 
 
-def show_diagram_workspace(component_id):
+def show_diagram_workspace(component_id, review_context=None):
     """Render upload, diagram choice, reviewed calibration and export controls.
 
     Widget keys include source identity, page and panel so old inputs cannot
@@ -109,8 +109,12 @@ def show_diagram_workspace(component_id):
         tolerance=float(st.number_input('Held-out tolerance (PDF points)',min_value=0.01,max_value=5.0,value=1.0,step=0.1,key=key+'_tol'))
     # Confirmation is specific to this configuration; changing an axis, path
     # or sampling setting resets the confirmation rather than reusing it.
+    # Context belongs to the confirmed request: changing manufacturer or component
+    # invalidates saved results so an old export cannot be mislabelled.
+    context=dict(review_context or {})
     settings=(page,tuple(bounds),tuple(ids),xt,yt,x_label,y_label,xs,ys,samples,markers,
-              x_unit,y_unit,tuple(labels.items()),x_check,y_check,tolerance)
+              x_unit,y_unit,tuple(labels.items()),x_check,y_check,tolerance,
+              tuple(sorted(context.items())))
     confirmation_id=hashlib.sha256(repr(settings).encode()).hexdigest()[:16]
     confirm=st.checkbox('I checked paths, curve labels, printed units, conversions, scales and all tick positions against the PDF.',key=key+'_confirm_'+confirmation_id)
     request=settings+(confirm,upload.name)
@@ -120,6 +124,9 @@ def show_diagram_workspace(component_id):
             result=extract_xy(pdf,page,upload.name,bounds,ids,parse_ticks(xt),parse_ticks(yt),x_label,y_label,xs,ys,samples,markers)
             result=review_vector_result(result,x_unit=x_unit,y_unit=y_unit,curve_labels=labels,
                                         x_checks=parse_ticks(x_check),y_checks=parse_ticks(y_check),tolerance=tolerance)
+            if context:
+                # User-selected UI labels are kept separate from verified source facts.
+                result["metadata"]["ui_selection"] = context
             st.session_state[key+'_result']=(request,result)
         except Exception as exc:
             st.session_state.pop(key+'_result',None); st.error(str(exc))

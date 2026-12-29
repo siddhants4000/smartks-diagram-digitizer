@@ -7,3 +7,7 @@ input/*
 # Local generated data and manufacturer evidence (review permissions before sharing).
 output/*
 !output/.gitkeep
+
+# Machine-local UI dropdown customisations (not shared via Git).
+data/ui_catalog.json
+data/.ui_catalog_*.tmp
